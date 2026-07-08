@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="girly-theme.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family:'Manrope', system-ui, sans-serif; color:#4B4359; background:#F6F2EF; -webkit-font-smoothing:antialiased; line-height:1.6; }
+    a { color:#9385AC; text-decoration:none; transition:color .18s ease; }
+    a:hover { color:#4B4359; }
+    ::selection { background:#E6DCEA; }
+    .fr { font-family:'Fraunces', Georgia, serif; }
+    [data-lucide] { stroke-width:1.6; }
+    @media (max-width:768px){
+      .bss-links{ display:none !important; }
+      .bss-links.open{ display:flex !important; flex-direction:column; align-items:flex-start !important; gap:18px !important; position:absolute; top:100%; left:0; right:0; background:#F6F2EF; padding:22px 24px 26px; border-bottom:1px solid #E6DEEA; box-shadow:0 22px 34px -22px rgba(66,58,84,0.35); }
+      .bss-burger{ display:flex !important; }
+    }
+  </style>
+</helmet>
+
+<div>
+  <div style="background:#423A54; color:#EFE8F1; text-align:center; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase; padding:9px 16px; font-weight:600;">
+    Instant PDF download · Free pattern with every newsletter signup
+  </div>
+
+  <header style="position:sticky; top:0; z-index:20; background:rgba(246,242,239,0.86); backdrop-filter:blur(12px); border-bottom:1px solid #E6DEEA;">
+    <nav style="position:relative; max-width:1240px; margin:0 auto; padding:18px 40px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+      <a href="{{ homeHref }}" style="display:flex; flex-direction:column; line-height:1;">
+        <span class="fr" style="font-size:20px; font-weight:600; color:#423A54; letter-spacing:.01em;">Beginner Sewing Studio</span>
+        <span style="font-size:10.5px; letter-spacing:.32em; text-transform:uppercase; color:#A79EB4; margin-top:5px; font-weight:600;">Sew simple · Create beautiful</span>
+      </a>
+      <div class="bss-links {{ openClass }}" style="display:flex; align-items:center; gap:30px; font-size:14.5px;">
+        <sc-for list="{{ links }}" as="l" hint-placeholder-count="5">
+          <a href="{{ l.href }}" style="{{ l.style }}">{{ l.label }}</a>
+        </sc-for>
+      </div>
+      <div style="display:flex; align-items:center; gap:18px;">
+        <i data-lucide="search" style="width:20px; height:20px; color:#6F6780; cursor:pointer;"></i>
+        <div style="position:relative; cursor:pointer;">
+          <i data-lucide="shopping-bag" style="width:20px; height:20px; color:#6F6780;"></i>
+          <span style="position:absolute; top:-7px; right:-8px; background:#A48FC6; color:#fff; font-size:10px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center;">2</span>
+        </div>
+        <button class="bss-burger" onClick="{{ toggle }}" style="display:none; align-items:center; justify-content:center; background:transparent; border:none; padding:0; cursor:pointer; color:#4B4359;">
+          <i data-lucide="{{ burgerIcon }}" style="width:24px; height:24px;"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:120},&quot;active&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;&quot;,&quot;Shop&quot;,&quot;Learn&quot;,&quot;Free&quot;,&quot;Blog&quot;,&quot;Reviews&quot;,&quot;About&quot;],&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;homeHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Beginner Sewing Studio - Home.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;shopHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;learnHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;freeHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;blogHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;reviewsHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;aboutHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { open: false };
+  componentDidMount() { this.icons(); }
+  componentDidUpdate() { this.icons(); }
+  icons(n = 0) {
+    if (window.lucide && window.lucide.createIcons) { requestAnimationFrame(() => window.lucide.createIcons()); return; }
+    if (n < 25) setTimeout(() => this.icons(n + 1), 100);
+  }
+
+  renderVals() {
+    const active = this.props.active || '';
+    const home = this.props.homeHref || 'Beginner Sewing Studio - Home.dc.html';
+    const items = [
+      { key: 'Shop', label: 'Shop', href: this.props.shopHref || '#' },
+      { key: 'Learn', label: 'Learn', href: this.props.learnHref || '#' },
+      { key: 'Free', label: 'Free Patterns', href: this.props.freeHref || '#' },
+      { key: 'Blog', label: 'Blog', href: this.props.blogHref || '#' },
+      { key: 'Reviews', label: 'Reviews', href: this.props.reviewsHref || '#' },
+      { key: 'About', label: 'About', href: this.props.aboutHref || '#' },
+    ];
+    const links = items.map((it) => {
+      const on = it.key === active;
+      return {
+        label: it.label,
+        href: it.href,
+        style: `color:#4B4359; font-weight:${on ? '700' : '500'}; border-bottom:1.5px solid ${on ? '#A48FC6' : 'transparent'}; padding-bottom:3px;`,
+      };
+    });
+    return {
+      links,
+      homeHref: home,
+      openClass: this.state.open ? 'open' : '',
+      burgerIcon: this.state.open ? 'x' : 'menu',
+      toggle: () => this.setState((s) => ({ open: !s.open })),
+    };
+  }
+}
+</script>
+</body>
+</html>

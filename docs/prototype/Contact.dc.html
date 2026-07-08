@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html data-src-ver="04d529bb" data-om-id="04d529bb:0" data-theme="dark" style="--dc-editor-backdrop: #2e2c26; --dc-editor-hatch-ink: rgba(250,249,245,.07);"><head data-om-id="04d529bb:1"><style>
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  </style>
+<style data-omelette-injected="">html,body{background:transparent}</style><script data-omelette-injected="">(()=>{{const H=new URLSearchParams(location.search).get("theme");if(H==="light"||H==="dark"){document.documentElement.dataset.theme=H}}{const H=()=>{try{if(document.querySelector('meta[name="color-scheme"]'))return;const A=getComputedStyle(document.documentElement).getPropertyValue("color-scheme").trim();if(A&&A!=="normal")return;const M=(L)=>{if(!L)return null;const F=getComputedStyle(L).backgroundColor.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+%?))?\s*\)$/);if(!F)return null;const Y=F[4]==null?1:parseFloat(F[4])/(F[4].endsWith("%")?100:1);if(Y<0.99)return null;return[+F[1],+F[2],+F[3]]};const j=M(document.body)||M(document.documentElement);if(!j)return;const x=(L)=>{const F=L/255;return F<=0.04045?F/12.92:((F+0.055)/1.055)**2.4};const G=0.2126*x(j[0])+0.7152*x(j[1])+0.0722*x(j[2]);document.documentElement.style.setProperty("color-scheme",G<0.4?"dark":"light")}catch{}};if(document.readyState==="complete")H();else window.addEventListener("load",H)}var S=["https://claude.ai","https://preview.claude.ai","https://6cd7e8f9-fd06-4f72-a83c-d05a48a7b608.claudeusercontent.com"];var v=true;var P=30000;var h=3000;document.addEventListener("DOMContentLoaded",()=>{const H=window.Babel;const A="om-src-id";if(H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[A])){H.registerPlugin(A,({types:G})=>({visitor:{JSXOpeningElement(L,F){const Y=L.node;if(Y.name&&Y.name.type==="JSXMemberExpression")return;for(let J=0;J<Y.attributes.length;J++){const V=Y.attributes[J];if(V.type==="JSXAttribute"&&V.name&&V.name.name==="data-om-id")return}const B=F.file&&F.file.opts&&F.file.opts.filename||"?";const w=Y.loc&&Y.loc.start;const z=`jsx:${B}:${Y.start??0}:${w?w.line:0}:${w?w.column+1:0}`;Y.attributes.push(G.jsxAttribute(G.jsxIdentifier("data-om-id"),G.stringLiteral(z)))}}}))}const M="om-text-extract";let j=false;if(v&&H&&H.registerPlugin&&!(H.availablePlugins&&H.availablePlugins[M])){const G=window.React;if(G&&G.useSyncExternalStore&&G.createElement){j=true;const L={};const F=new Set;let Y=0;window.__omTextO=L;window.__omTextSet=(z)=>{for(const J in z){const V=z[J];if(V==null)delete L[J];else L[J]=V}Y++;F.forEach((J)=>J())};const B=(z)=>{F.add(z);return()=>F.delete(z)};const w=()=>Y;window.__OmT=function z(J){G.useSyncExternalStore(B,w,w);return G.createElement("span",{"data-om-text":J.i,className:"__om-t"},J.i in L?L[J.i]:J.children)};H.registerPlugin(M,({types:z})=>{const J={style:1,script:1,noscript:1,textarea:1,title:1,option:1,text:1,tspan:1,textPath:1};const V={placeholder:1,alt:1,title:1,label:1,"aria-label":1,"aria-description":1,"aria-placeholder":1};const W=(Z,q)=>z.logicalExpression("??",z.memberExpression(z.logicalExpression("||",z.memberExpression(z.identifier("window"),z.identifier("__omTextO")),z.objectExpression([])),z.stringLiteral(Z),true),q);const Q=(Z)=>Z.file&&Z.file.opts&&Z.file.opts.filename||"?";const C=(Z)=>Z.file&&Z.file.code||"";const K=(Z,q)=>{const U=($)=>$&&$.start!=null&&$.end!=null&&($.type==="StringLiteral"||$.type==="TemplateLiteral"&&$.expressions.length===0)?[$.start,$.end]:null;const N=U(q);if(N)return N;if(q&&q.type==="Identifier"){const $=Z.scope.getBinding(q.name);if($&&$.constant&&$.path.node.type==="VariableDeclarator"){return U($.path.node.init)}}return null};const E=(Z,q,U)=>{const N=Z.node;let $=false;const R=(D,k)=>{$=true;return z.jsxElement(z.jsxOpeningElement(z.jsxIdentifier("__OmT"),[z.jsxAttribute(z.jsxIdentifier("i"),z.stringLiteral(D))],false),z.jsxClosingElement(z.jsxIdentifier("__OmT")),[k],false)};const X=N.children.map((D)=>{if(D.type==="JSXText"){if(D.start==null||D.end==null)return D;const k=U.slice(D.start,D.end);const f=k.length-k.trimStart().length;const I=k.length-k.trimEnd().length;if(f+I>=k.length)return D;return R(`txt:${q}:${D.start+f}:${D.end-I}`,D)}if(D.type==="JSXExpressionContainer"){const k=K(Z,D.expression);if(k)return R(`str:${q}:${k[0]}:${k[1]}`,D)}return D});if($)N.children=X};return{visitor:{JSXOpeningElement(Z,q){const U=Z.node;const N=Q(q);const $={};for(let R=0;R<U.attributes.length;R++){const X=U.attributes[R];if(X.type!=="JSXAttribute"||!X.name)continue;const D=X.name.name;if(!V[D])continue;if(!X.value||X.value.type!=="StringLiteral")continue;if(X.value.start==null||X.value.end==null)continue;const k=`txt:${N}:${X.value.start}:${X.value.end}`;$[D]=k;X.value=z.jsxExpressionContainer(W(k,z.stringLiteral(X.value.value)))}if(Object.keys($).length){U.attributes.push(z.jsxAttribute(z.jsxIdentifier("data-om-text-attrs"),z.stringLiteral(JSON.stringify($))))}},JSXElement(Z,q){const U=Z.node.openingElement;const N=U&&U.name&&U.name.name;if(N==="__OmT")return;if(typeof N==="string"&&J[N])return;E(Z,Q(q),C(q))},JSXFragment(Z,q){E(Z,Q(q),C(q))}}}})}}const x=j?["transform-react-jsx-source",A,M]:["transform-react-jsx-source",A];document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((G,L)=>{const F=G.getAttribute("data-plugins")||"";const Y=x.filter((B)=>F.indexOf(B)<0);if(Y.length){G.setAttribute("data-plugins",F?`${F},${Y.join(",")}`:Y.join(","))}if(!G.hasAttribute("data-filename")){G.setAttribute("data-filename",G.getAttribute("src")||`inline-${L}`)}})});var _=window.parent;if(_&&_!==window){const H=(z,J)=>{try{_.postMessage({__omelette_log:true,type:z,data:J},"*")}catch{}};["log","warn","error"].forEach((z)=>{const J=console[z];console[z]=(...V)=>{const W=V.map((Q)=>{try{return typeof Q==="object"?JSON.stringify(Q):String(Q)}catch{try{return String(Q)}catch{return"[unstringifiable]"}}}).join(" ");H(z,W);J.apply(console,V)}});window.addEventListener("error",(z)=>{const J=z.target;if(J&&J!==window&&J.tagName){const V=J.src||J.href||"";H("resource_error",`${J.tagName} failed to load: ${V}`)}else{H("error",`${z.message||"Unknown error"} at ${z.filename||"?"}:${z.lineno||0}:${z.colno||0}`)}},true);window.addEventListener("unhandledrejection",(z)=>{const J=z.reason;const V=J instanceof Error?`${J.message} ${J.stack}`:String(J);H("error",`Unhandled rejection: ${V}`)});window.addEventListener("click",(z)=>{if(z.defaultPrevented||z.button!==0)return;if(z.metaKey||z.ctrlKey||z.shiftKey||z.altKey)return;const J=z.composedPath?z.composedPath():[];const V=["button","input","select","textarea","summary","label"];let W=null;for(const E of J){if(!(E instanceof Element))continue;if(E.localName==="a"){if(!(E instanceof HTMLAnchorElement))return;W=E;break}if(V.indexOf(E.localName)!==-1)return}if(!W)return;if(W.isContentEditable)return;const Q=W.closest("[contenteditable]");if(Q&&Q.getAttribute("contenteditable")!=="false")return;const C=(W.getAttribute("target")||"_self").toLowerCase();if(C!=="_self"&&C!=="_top"&&C!=="_parent")return;let K;try{K=new URL(W.href)}catch{return}if(K.protocol!=="http:"&&K.protocol!=="https:")return;if(location.origin==="null")return;if(K.origin===location.origin)return;z.preventDefault();window.open(K.href,"_blank","noopener,noreferrer")});const A=()=>{try{_.postMessage({type:"omelette:height",height:document.documentElement.scrollHeight},"*")}catch{}};if(window.ResizeObserver)new ResizeObserver(A).observe(document.documentElement);const M=()=>{A();if(!document.querySelector('script[type="text/babel"],script[type="text/jsx"]'))return;const z=()=>document.getElementById("root")||document.querySelector("body > div[id]");const J=z()?.firstElementChild??null;let V=0;const W=()=>{const Q=z();if(Q&&Q.firstElementChild!==J||++V>30){A();return}setTimeout(W,100)};setTimeout(W,100)};if(document.readyState==="complete")M();else window.addEventListener("load",M);const j={};let x=0;const G=(z)=>new Promise((J,V)=>{if(!S.length){V(new Error("claude.complete: no parent origin"));return}const W=`c${++x}`;const Q=()=>setTimeout(()=>{delete j[W];V(new Error(`claude.complete: no data for ${P/1000}s`))},P);const C=Q();j[W]={resolve:J,reject:V,text:"",t:C,arm:Q};try{for(const K of S){_.postMessage({__om_api:true,id:W,body:z},K)}}catch(K){clearTimeout(C);delete j[W];V(K)}});const L=8;const F=async(z,J)=>{if(!Array.isArray(z.messages)){throw new Error("claude.complete: tools require a messages array")}const V=z.messages.slice();const W={...z,tools:z.tools.map((K)=>{if(K===null||typeof K!=="object")return K;const E={};for(const Z of Object.keys(K)){if(typeof K[Z]!=="function")E[Z]=K[Z]}return E})};const Q=W.tool_choice;const C=Q!=null&&(Q.type==="any"||Q.type==="tool")?{...W,tool_choice:Q.disable_parallel_tool_use!==undefined?{type:"auto",disable_parallel_tool_use:Q.disable_parallel_tool_use}:{type:"auto"}}:W;for(let K=0;K<L;K++){const E=await G({...K===0?W:C,messages:V});const Z=E.message;const q=Z&&Array.isArray(Z.content)?Z.content:null;const U=q?q.filter(($)=>$?.type==="tool_use"):[];if(Z?.stop_reason!=="tool_use"||U.length===0){return E.text}const N=[];for(const $ of U){const R=J.get($.name);if(!R){N.push({type:"tool_result",tool_use_id:$.id,content:`no handler for tool "${$.name}"`,is_error:true});continue}try{const X=await R($.input);const D=typeof X==="string"?X:w(X)??"";N.push({type:"tool_result",tool_use_id:$.id,content:D})}catch(X){N.push({type:"tool_result",tool_use_id:$.id,content:String(X?.message??X??"tool handler failed"),is_error:true})}}V.push({role:"assistant",content:q},{role:"user",content:N})}throw new Error(`claude.complete: exceeded ${L} tool turns`)};window.claude={complete(z){const J=z;if(J!==null&&typeof J==="object"&&Array.isArray(J.tools)&&J.tools.some((V)=>V!==null&&typeof V==="object"&&typeof V.run==="function")){const V=new Map;for(const W of J.tools){if(W!==null&&typeof W==="object"&&typeof W.run==="function"){V.set(String(W.name),W.run)}}return F(J,V)}return G(z).then((V)=>V.text)}};const Y={};let B=0;window.omelette={writeFile:(z,J)=>new Promise((V,W)=>{if(!S.length){V();return}const Q=`f${++B}`;const C=setTimeout(()=>{delete Y[Q];V()},h);Y[Q]={resolve:V,reject:W,t:C};try{for(const K of S){_.postMessage({__om_file:true,id:Q,op:"write",path:z,content:J},K)}}catch{clearTimeout(C);delete Y[Q];V()}})};const w=(z)=>{try{return JSON.stringify(z)}catch{return JSON.stringify(String(z))}};window.addEventListener("message",(z)=>{if(S.indexOf(z.origin)<0)return;if(z.source!==_)return;const J=z.data;if(!J)return;if(J.type==="omelette-preview-refresh"){if(typeof J.token!=="string"||!/^[0-9a-f.-]+(\.(rc|pr-[0-9]+))?(\.[0-9]+\.[0-9a-f]{16})?$/.test(J.token))return;const Q=Math.max(1,Math.floor((J.expiresAt||0)-Date.now()/1000));document.cookie="__Host-omelette-preview="+J.token+"; Path=/; Secure; SameSite=None; Partitioned; Max-Age="+Q;return}if(J.__om_file_r){const Q=Y[J.id];if(!Q)return;clearTimeout(Q.t);delete Y[J.id];if(J.ok)Q.resolve();else Q.reject(new Error(J.error||"write failed"));return}if(J.__om_api_r){const Q=j[J.id];if(!Q)return;if(J.error!=null){clearTimeout(Q.t);delete j[J.id];Q.reject(new Error(J.error));return}if(J.chunk!=null){clearTimeout(Q.t);Q.t=Q.arm();Q.text+=J.chunk;return}if(J.done){clearTimeout(Q.t);delete j[J.id];Q.resolve({text:J.text!=null?J.text:Q.text,message:J.message});return}return}if(!J.__om_eval)return;const V=J;const W=(Q)=>{z.source.postMessage({...Q,__om_eval_r:1,id:V.id},z.origin)};try{const Q=(0,eval)(V.code);if(Q&&typeof Q.then==="function"){Q.then((C)=>W({ok:1,v:w(C)}),(C)=>W({ok:0,e:String(C)}))}else{W({ok:1,v:w(Q)})}}catch(Q){W({ok:0,e:String(Q)})}})}})();
+</script>
+
+<meta charset="utf-8" data-om-id="04d529bb:2">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-om-id="04d529bb:3">
+<script src="./support.js"></script><style>x-dc{display:none!important}</style><script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script><script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<style></style><link rel="preconnect" href="https://fonts.googleapis.com" data-om-id="04d529bb:7" data-dc-tpl="1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" data-om-id="04d529bb:8" data-dc-tpl="2"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet" data-om-id="04d529bb:9" data-dc-tpl="3"><link rel="stylesheet" href="girly-theme.css" data-om-id="04d529bb:10" data-dc-tpl="4"><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" data-dc-tpl="5"></script><style data-dc-tpl="6">
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family:'Manrope', system-ui, sans-serif; color:#4B4359; background:#F6F2EF; -webkit-font-smoothing:antialiased; line-height:1.6; }
+    a { color:#9385AC; text-decoration:none; transition:color .18s ease; }
+    a:hover { color:#4B4359; }
+    ::selection { background:#E6DCEA; }
+    .fr { font-family:'Fraunces', Georgia, serif; }
+    [data-lucide] { stroke-width:1.6; }
+    input, textarea, select { font-family:inherit; }
+    input::placeholder, textarea::placeholder { color:#A79EB2; }
+    @media (max-width:768px){
+      [style*="grid-template-columns"]{ grid-template-columns:1fr !important; }
+      [style*="max-width: 1240px"],[style*="max-width: 1120px"],[style*="max-width: 960px"],[style*="max-width: 760px"]{ padding-left:20px !important; padding-right:20px !important; }
+      h1{ font-size:clamp(32px,9vw,46px) !important; line-height:1.08 !important; }
+    }
+  </style><style data-designer-overlay="1"></style><style data-dc-tpl="6">
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family:'Manrope', system-ui, sans-serif; color:#4B4359; background:#F6F2EF; -webkit-font-smoothing:antialiased; line-height:1.6; }
+    a { color:#9385AC; text-decoration:none; transition:color .18s ease; }
+    a:hover { color:#4B4359; }
+    ::selection { background:#E6DCEA; }
+    .fr { font-family:'Fraunces', Georgia, serif; }
+    [data-lucide] { stroke-width:1.6; }
+    @media (max-width:768px){
+      .bss-links{ display:none !important; }
+      .bss-links.open{ display:flex !important; flex-direction:column; align-items:flex-start !important; gap:18px !important; position:absolute; top:100%; left:0; right:0; background:#F6F2EF; padding:22px 24px 26px; border-bottom:1px solid #E6DEEA; box-shadow:0 22px 34px -22px rgba(66,58,84,0.35); }
+      .bss-burger{ display:flex !important; }
+    }
+  </style><style data-dc-tpl="6">
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { font-family:'Manrope', system-ui, sans-serif; color:#4B4359; background:#F6F2EF; -webkit-font-smoothing:antialiased; line-height:1.6; }
+    a { color:#9385AC; text-decoration:none; transition:color .18s ease; }
+    a:hover { color:#4B4359; }
+    .fr { font-family:'Fraunces', Georgia, serif; }
+    [data-lucide] { stroke-width:1.6; }
+
+    @media (max-width:768px){
+      [style*="grid-template-columns"]{ grid-template-columns:1fr !important; }
+      [style*="top:88px"]{ position:static !important; }
+      [style*="max-width:1240px"],[style*="max-width:1120px"],[style*="max-width:960px"],[style*="max-width:760px"]{ padding-left:20px !important; padding-right:20px !important; }
+      [style*="padding:64px 60px"],[style*="padding:60px 56px"],[style*="padding:52px 56px"],[style*="padding:44px 48px"],[style*="padding:52px 48px"],[style*="padding:44px 48px 44px 0"]{ padding:34px 24px !important; }
+      h1{ font-size:clamp(30px,8.5vw,42px) !important; line-height:1.09 !important; }
+    }
+  </style><style data-dc-editor-style="">body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover]{outline:1.5px dashed rgba(59,130,246,0.85)!important;outline-offset:-0.75px!important;}body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-selected]{outline:1px solid #3b82f6!important;outline-offset:-0.5px!important;}body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-selected][data-dc-editor-stroke],body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover][data-dc-editor-stroke],body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover][data-dc-editor-hover-stroke]:not([data-dc-editor-selected]){outline:none!important;}body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover][data-dc-editor-hover-stroke]:not([data-dc-editor-selected]){filter:drop-shadow(0 0 1px rgba(59,130,246,0.9)) drop-shadow(0 0 2px rgba(59,130,246,0.55))!important;}body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]{outline:1.5px solid #3b82f6!important;outline-offset:-0.75px!important;opacity:0.55!important;}body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) *{cursor:default!important;user-select:none!important;}body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *){pointer-events:auto!important;transition:none!important;animation:none!important;}body[data-dc-editor-on][data-dc-editor-tool="rect"] *,body[data-dc-editor-on][data-dc-editor-tool="frame"] *,body[data-dc-editor-on][data-dc-editor-tool="oval"] *{cursor:crosshair!important;}body[data-dc-editor-on][data-dc-editor-tool="text"] *{cursor:text!important;}body[data-dc-editor-on][data-dc-editor-tool="draw"] *{cursor:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M2 14l1-4 8-8a2.1 2.1 0 0 1 3 3l-8 8-4 1z%22 fill=%22%23333%22 stroke=%22%23fff%22 stroke-width=%221%22/%3E%3C/svg%3E') 1 15, crosshair!important;}body[data-dc-editor-on]:not([data-dc-editor-tool]) [data-drags-parent],body[data-dc-editor-on]:not([data-dc-editor-tool]) [data-drags-parent] *{cursor:grab!important;}body[data-dc-editor-on]:not([data-dc-editor-tool]) [data-drags-parent]:active,body[data-dc-editor-on]:not([data-dc-editor-tool]) [data-drags-parent]:active *{cursor:grabbing!important;}html:not([data-dc-canvas]):has(body[data-dc-editor-on] .sc-host){background:var(--dc-editor-backdrop,#e9e7e4);}html:not([data-dc-canvas]) body[data-dc-editor-on]:has(.sc-host){background:var(--dc-editor-backdrop,#e9e7e4);}html:not([data-dc-canvas]) body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host){min-height:100vh;background:var(--dc-editor-host-bg,#fff);}html[data-dc-canvas]{overflow:hidden;}html[data-dc-canvas] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host)::before{content:"";position:absolute;left:-100000px;top:-100000px;width:200000px;height:200000px;pointer-events:none;background:repeating-linear-gradient(45deg,var(--dc-editor-hatch-ink,rgba(0,0,0,.05)) 0 8px,transparent 8px 16px);clip-path:polygon(0 0,100% 0,100% 50%,50% 50%,50% 100%,0 100%);}</style></head>
+<body data-om-id="04d529bb:4">
+<div id="dc-root"><div class="sc-host" data-sc-name="Contact"><template data-dc-tpl="7" id="__bundler_thumbnail" data-om-id="04d529bb:11"></template><div data-dc-tpl="8" data-om-id="04d529bb:17" style="max-width: 100%; overflow-x: hidden; background: rgb(246, 242, 239);">
+
+  <div class="sc-host" data-sc-name="BSS Header" data-dc-tpl="9"><div data-dc-tpl="7">
+  <div data-dc-tpl="8" style="background: rgb(66, 58, 84); color: rgb(239, 232, 241); text-align: center; font-size: 12.5px; letter-spacing: 0.09em; text-transform: uppercase; padding: 9px 16px; font-weight: 600;">
+    Instant PDF download · Free pattern with every newsletter signup
+  </div>
+
+  <header data-dc-tpl="9" style="position: sticky; top: 0px; z-index: 20; background: rgba(246, 242, 239, 0.86); backdrop-filter: blur(12px); border-bottom: 1px solid rgb(230, 222, 234);">
+    <nav data-dc-tpl="10" style="position: relative; max-width: 1240px; margin: 0px auto; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <a data-dc-tpl="11" href="Beginner Sewing Studio - Home.dc.html" style="display: flex; flex-direction: column; line-height: 1;">
+        <span data-dc-tpl="12" class="fr" style="font-size: 20px; font-weight: 600; color: rgb(66, 58, 84); letter-spacing: 0.01em;">Beginner Sewing Studio</span>
+        <span data-dc-tpl="13" style="font-size: 10.5px; letter-spacing: 0.32em; text-transform: uppercase; color: rgb(167, 158, 180); margin-top: 5px; font-weight: 600;">Sew simple · Create beautiful</span>
+      </a>
+      <div data-dc-tpl="14" class="bss-links " style="display: flex; align-items: center; gap: 30px; font-size: 14.5px;">
+        
+          <a data-dc-tpl="16" href="Shop - Patterns.dc.html" style="color: rgb(75, 67, 89); font-weight: 500; border-bottom: 1.5px solid transparent; padding-bottom: 3px;"><span class="sc-interp">Shop</span></a>
+        
+          <a data-dc-tpl="16" href="#" style="color: rgb(75, 67, 89); font-weight: 500; border-bottom: 1.5px solid transparent; padding-bottom: 3px;"><span class="sc-interp">Learn</span></a>
+        
+          <a data-dc-tpl="16" href="Free Patterns.dc.html" style="color: rgb(75, 67, 89); font-weight: 500; border-bottom: 1.5px solid transparent; padding-bottom: 3px;"><span class="sc-interp">Free Patterns</span></a>
+        
+          <a data-dc-tpl="16" href="Blog.dc.html" style="color: rgb(75, 67, 89); font-weight: 500; border-bottom: 1.5px solid transparent; padding-bottom: 3px;"><span class="sc-interp">Blog</span></a>
+        
+          <a data-dc-tpl="16" href="Reviews.dc.html" style="color: rgb(75, 67, 89); font-weight: 500; border-bottom: 1.5px solid transparent; padding-bottom: 3px;"><span class="sc-interp">Reviews</span></a>
+        
+          <a data-dc-tpl="16" href="About.dc.html" style="color: rgb(75, 67, 89); font-weight: 500; border-bottom: 1.5px solid transparent; padding-bottom: 3px;"><span class="sc-interp">About</span></a>
+        
+      </div>
+      <div data-dc-tpl="17" style="display: flex; align-items: center; gap: 18px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" data-dc-tpl="18" style="width: 20px; height: 20px; color: rgb(111, 103, 128); cursor: pointer;" class="lucide lucide-search"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        <div data-dc-tpl="19" style="position: relative; cursor: pointer;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-bag" aria-hidden="true" data-dc-tpl="20" style="width: 20px; height: 20px; color: rgb(111, 103, 128);" class="lucide lucide-shopping-bag"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+          <span data-dc-tpl="21" style="position: absolute; top: -7px; right: -8px; background: rgb(164, 143, 198); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">2</span>
+        </div>
+        <button data-dc-tpl="22" class="bss-burger" style="display: none; align-items: center; justify-content: center; background: transparent; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; padding: 0px; cursor: pointer; color: rgb(75, 67, 89);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" aria-hidden="true" data-dc-tpl="23" style="width: 24px; height: 24px;" class="lucide lucide-menu"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+        </button>
+      </div>
+    </nav>
+  </header></div></div>
+
+  
+  <section data-dc-tpl="10" data-om-id="04d529bb:19" style="background: rgb(239, 232, 241);">
+    <div data-dc-tpl="11" data-om-id="04d529bb:20" style="max-width: 1120px; margin: 0px auto; padding: 60px 40px; text-align: center;">
+      <span data-dc-tpl="12" data-om-id="04d529bb:21" style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(167, 158, 180);">Contact</span>
+      <h1 data-dc-tpl="13" class="fr" data-om-id="04d529bb:22" style="font-size: 48px; font-weight: 500; color: rgb(66, 58, 84); margin: 14px 0px 0px; letter-spacing: -0.01em;">Say hello</h1>
+      <p data-dc-tpl="14" data-om-id="04d529bb:23" style="font-size: 18px; color: rgb(111, 103, 128); margin: 12px auto 0px; max-width: 480px;">Questions about a pattern, printing, or a collaboration? We'd love to hear from you.</p>
+    </div>
+  </section>
+
+  <div data-dc-tpl="15" data-om-id="04d529bb:24" style="max-width: 1120px; margin: 0px auto; padding: 64px 40px 0px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start;">
+
+    
+    <div data-dc-tpl="16" data-om-id="04d529bb:25">
+      
+      
+        <div data-dc-tpl="24" data-om-id="04d529bb:33">
+          <div data-dc-tpl="25" data-om-id="04d529bb:34" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div data-dc-tpl="26" data-om-id="04d529bb:35">
+              <label data-dc-tpl="27" data-om-id="04d529bb:36" style="font-size: 13px; font-weight: 600; color: rgb(111, 103, 128); display: block; margin-bottom: 8px;">Name</label>
+              <input data-dc-tpl="28" type="text" placeholder="Your name" data-om-id="04d529bb:37" style="width: 100%; background: rgb(255, 255, 255); border: 1px solid rgb(225, 216, 230); border-radius: 12px; padding: 14px 16px; font-size: 15px; color: rgb(75, 67, 89); outline: none;">
+            </div>
+            <div data-dc-tpl="29" data-om-id="04d529bb:38">
+              <label data-dc-tpl="30" data-om-id="04d529bb:39" style="font-size: 13px; font-weight: 600; color: rgb(111, 103, 128); display: block; margin-bottom: 8px;">Email</label>
+              <input data-dc-tpl="31" type="email" placeholder="your@email.com" data-om-id="04d529bb:40" style="width: 100%; background: rgb(255, 255, 255); border: 1px solid rgb(225, 216, 230); border-radius: 12px; padding: 14px 16px; font-size: 15px; color: rgb(75, 67, 89); outline: none;">
+            </div>
+          </div>
+          <div data-dc-tpl="32" data-om-id="04d529bb:41" style="margin-top: 16px;">
+            <label data-dc-tpl="33" data-om-id="04d529bb:42" style="font-size: 13px; font-weight: 600; color: rgb(111, 103, 128); display: block; margin-bottom: 8px;">Topic</label>
+            <select data-dc-tpl="34" data-om-id="04d529bb:43" style="width: 100%; background: rgb(255, 255, 255); border: 1px solid rgb(225, 216, 230); border-radius: 12px; padding: 14px 16px; font-size: 15px; color: rgb(75, 67, 89); outline: none; cursor: pointer;">
+              <option data-dc-tpl="35" data-om-id="04d529bb:44">General question</option>
+              <option data-dc-tpl="36" data-om-id="04d529bb:45">Help with a pattern</option>
+              <option data-dc-tpl="37" data-om-id="04d529bb:46">Wholesale &amp; stockists</option>
+              <option data-dc-tpl="38" data-om-id="04d529bb:47">Press &amp; collaborations</option>
+              <option data-dc-tpl="39" data-om-id="04d529bb:48">Something else</option>
+            </select>
+          </div>
+          <div data-dc-tpl="40" data-om-id="04d529bb:49" style="margin-top: 16px;">
+            <label data-dc-tpl="41" data-om-id="04d529bb:50" style="font-size: 13px; font-weight: 600; color: rgb(111, 103, 128); display: block; margin-bottom: 8px;">Message</label>
+            <textarea data-dc-tpl="42" rows="6" placeholder="How can we help?" style="width: 100%; background: rgb(255, 255, 255); border: 1px solid rgb(225, 216, 230); border-radius: 12px; padding: 14px 16px; font-size: 15px; color: rgb(75, 67, 89); outline: none; resize: vertical; line-height: 1.6;"></textarea>
+          </div>
+          <button data-dc-tpl="43" data-om-id="04d529bb:51" class="scp0" style="margin-top: 20px; width: 100%; background: rgb(66, 58, 84); color: rgb(246, 242, 239); font-size: 15.5px; font-weight: 700; padding: 16px; border-radius: 13px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer;">Send message</button>
+        </div>
+      
+    </div>
+
+    
+    <div data-dc-tpl="44" data-om-id="04d529bb:52">
+      <div data-dc-tpl="45" data-om-id="04d529bb:53" style="background: rgb(255, 255, 255); border: 1px solid rgb(230, 222, 234); border-radius: 20px; padding: 28px;">
+        <div data-dc-tpl="46" data-om-id="04d529bb:54" style="display: flex; align-items: center; gap: 12px;">
+          <div data-dc-tpl="47" data-om-id="04d529bb:55" style="width: 44px; height: 44px; border-radius: 12px; background: rgb(239, 232, 241); display: flex; align-items: center; justify-content: center;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" data-dc-tpl="48" data-om-id="04d529bb:56" style="width: 21px; height: 21px; color: rgb(138, 123, 166);" class="lucide lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg></div>
+          <div data-dc-tpl="49" data-om-id="04d529bb:57" style="line-height: 1.3;">
+            <div data-dc-tpl="50" data-om-id="04d529bb:58" style="font-size: 13px; color: rgb(167, 158, 178); font-weight: 500;">Email us</div>
+            <a data-dc-tpl="51" href="mailto:hello@beginnersewingstudio.com" data-om-id="04d529bb:59" style="font-size: 15px; font-weight: 600; color: rgb(66, 58, 84);">hello@beginnersewingstudio.com</a>
+          </div>
+        </div>
+        <div data-dc-tpl="52" data-om-id="04d529bb:60" style="display: flex; align-items: center; gap: 12px; margin-top: 20px;">
+          <div data-dc-tpl="53" data-om-id="04d529bb:61" style="width: 44px; height: 44px; border-radius: 12px; background: rgb(233, 237, 225); display: flex; align-items: center; justify-content: center;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" data-dc-tpl="54" data-om-id="04d529bb:62" style="width: 21px; height: 21px; color: rgb(108, 120, 80);" class="lucide lucide-clock"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div>
+          <div data-dc-tpl="55" data-om-id="04d529bb:63" style="line-height: 1.3;">
+            <div data-dc-tpl="56" data-om-id="04d529bb:64" style="font-size: 13px; color: rgb(167, 158, 178); font-weight: 500;">Response time</div>
+            <div data-dc-tpl="57" data-om-id="04d529bb:65" style="font-size: 15px; font-weight: 600; color: rgb(66, 58, 84);">Within 1–2 days</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-dc-tpl="58" data-om-id="04d529bb:66" style="margin-top: 24px;">
+        <div data-dc-tpl="59" data-om-id="04d529bb:67" style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(167, 158, 180);">Follow along</div>
+        <div data-dc-tpl="60" data-om-id="04d529bb:68" style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+          
+            <a data-dc-tpl="62" href="#" data-om-id="04d529bb:70" class="scp1" style="display: flex; align-items: center; gap: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 222, 234); border-radius: 16px; padding: 16px 18px; transition: box-shadow 0.2s;">
+              <div data-dc-tpl="63" data-om-id="04d529bb:71" style="width: 42px; height: 42px; border-radius: 12px; background: rgb(239, 232, 241); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 700; color: rgb(138, 123, 166);"><span class="sc-interp">IG</span></div>
+              <div data-dc-tpl="64" data-om-id="04d529bb:72" style="line-height: 1.3; flex: 1 1 0%;">
+                <div data-dc-tpl="65" data-om-id="04d529bb:73" style="font-size: 15px; font-weight: 700; color: rgb(66, 58, 84);"><span class="sc-interp">Instagram</span></div>
+                <div data-dc-tpl="66" data-om-id="04d529bb:74" style="font-size: 13.5px; color: rgb(167, 158, 178);"><span class="sc-interp">@beginnersewingstudio</span></div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" data-dc-tpl="67" data-om-id="04d529bb:75" style="width: 18px; height: 18px; color: rgb(167, 158, 180);" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+          
+            <a data-dc-tpl="62" href="#" data-om-id="04d529bb:70" class="scp1" style="display: flex; align-items: center; gap: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 222, 234); border-radius: 16px; padding: 16px 18px; transition: box-shadow 0.2s;">
+              <div data-dc-tpl="63" data-om-id="04d529bb:71" style="width: 42px; height: 42px; border-radius: 12px; background: rgb(239, 232, 241); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 700; color: rgb(138, 123, 166);"><span class="sc-interp">P</span></div>
+              <div data-dc-tpl="64" data-om-id="04d529bb:72" style="line-height: 1.3; flex: 1 1 0%;">
+                <div data-dc-tpl="65" data-om-id="04d529bb:73" style="font-size: 15px; font-weight: 700; color: rgb(66, 58, 84);"><span class="sc-interp">Pinterest</span></div>
+                <div data-dc-tpl="66" data-om-id="04d529bb:74" style="font-size: 13.5px; color: rgb(167, 158, 178);"><span class="sc-interp">Beginner Sewing Studio</span></div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" data-dc-tpl="67" data-om-id="04d529bb:75" style="width: 18px; height: 18px; color: rgb(167, 158, 180);" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+          
+            <a data-dc-tpl="62" href="#" data-om-id="04d529bb:70" class="scp1" style="display: flex; align-items: center; gap: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 222, 234); border-radius: 16px; padding: 16px 18px; transition: box-shadow 0.2s;">
+              <div data-dc-tpl="63" data-om-id="04d529bb:71" style="width: 42px; height: 42px; border-radius: 12px; background: rgb(239, 232, 241); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-weight: 700; color: rgb(138, 123, 166);"><span class="sc-interp">▶</span></div>
+              <div data-dc-tpl="64" data-om-id="04d529bb:72" style="line-height: 1.3; flex: 1 1 0%;">
+                <div data-dc-tpl="65" data-om-id="04d529bb:73" style="font-size: 15px; font-weight: 700; color: rgb(66, 58, 84);"><span class="sc-interp">YouTube</span></div>
+                <div data-dc-tpl="66" data-om-id="04d529bb:74" style="font-size: 13.5px; color: rgb(167, 158, 178);"><span class="sc-interp">Beginner Sewing Studio</span></div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" data-dc-tpl="67" data-om-id="04d529bb:75" style="width: 18px; height: 18px; color: rgb(167, 158, 180);" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+            </a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-dc-tpl="68" data-om-id="04d529bb:76" style="margin-top: 88px;">
+    <div class="sc-host" data-sc-name="BSS Footer" data-dc-tpl="69"><footer data-dc-tpl="7" style="background: rgb(66, 58, 84); color: rgb(211, 201, 222); padding: 72px 0px 36px;">
+  <div data-dc-tpl="8" style="max-width: 1240px; margin: 0px auto; padding: 0px 40px;">
+    <div data-dc-tpl="9" style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;">
+      <div data-dc-tpl="10">
+        <div data-dc-tpl="11" class="fr" style="font-size: 22px; font-weight: 600; color: rgb(246, 242, 239);">Beginner Sewing Studio</div>
+        <p data-dc-tpl="12" style="font-size: 14.5px; color: rgb(167, 158, 178); margin: 14px 0px 0px; max-width: 280px; line-height: 1.6;">Easy PDF patterns and video tutorials for people learning to sew.</p>
+        <div data-dc-tpl="13" style="display: flex; gap: 12px; margin-top: 22px;">
+          <a data-dc-tpl="14" href="#" style="width: 40px; height: 40px; border-radius: 12px; background: rgb(75, 67, 89); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: rgb(211, 201, 222);">IG</a>
+          <a data-dc-tpl="15" href="#" style="width: 40px; height: 40px; border-radius: 12px; background: rgb(75, 67, 89); display: flex; align-items: center; justify-content: center;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="play" aria-hidden="true" data-dc-tpl="16" style="width: 18px; height: 18px; color: rgb(211, 201, 222); fill: rgb(211, 201, 222);" class="lucide lucide-play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></a>
+          <a data-dc-tpl="17" href="#" style="width: 40px; height: 40px; border-radius: 12px; background: rgb(75, 67, 89); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: rgb(211, 201, 222);">P</a>
+        </div>
+      </div>
+      <div data-dc-tpl="18">
+        <div data-dc-tpl="19" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(133, 124, 146);">Shop</div>
+        <div data-dc-tpl="20" style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px; font-size: 14.5px;">
+          <a data-dc-tpl="21" href="Shop - Patterns.dc.html" style="color: rgb(211, 201, 222);">Bags</a><a data-dc-tpl="22" href="Shop - Patterns.dc.html" style="color: rgb(211, 201, 222);">Pouches</a><a data-dc-tpl="23" href="Shop - Patterns.dc.html" style="color: rgb(211, 201, 222);">Organizers</a><a data-dc-tpl="24" href="Shop - Patterns.dc.html" style="color: rgb(211, 201, 222);">Bundles</a>
+        </div>
+      </div>
+      <div data-dc-tpl="25">
+        <div data-dc-tpl="26" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(133, 124, 146);">Learn</div>
+        <div data-dc-tpl="27" style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px; font-size: 14.5px;">
+          <a data-dc-tpl="28" href="#" style="color: rgb(211, 201, 222);">Sewing basics</a><a data-dc-tpl="29" href="#" style="color: rgb(211, 201, 222);">Video tutorials</a><a data-dc-tpl="30" href="Free Patterns.dc.html" style="color: rgb(211, 201, 222);">Free patterns</a><a data-dc-tpl="31" href="Blog.dc.html" style="color: rgb(211, 201, 222);">Blog</a>
+        </div>
+      </div>
+      <div data-dc-tpl="32">
+        <div data-dc-tpl="33" style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(133, 124, 146);">Studio</div>
+        <div data-dc-tpl="34" style="display: flex; flex-direction: column; gap: 11px; margin-top: 16px; font-size: 14.5px;">
+          <a data-dc-tpl="35" href="About.dc.html" style="color: rgb(211, 201, 222);">About</a><a data-dc-tpl="36" href="#" style="color: rgb(211, 201, 222);">FAQ</a><a data-dc-tpl="37" href="Contact.dc.html" style="color: rgb(211, 201, 222);">Contact</a><a data-dc-tpl="38" href="Commercial License.dc.html" style="color: rgb(211, 201, 222);">Commercial license</a>
+        </div>
+      </div>
+    </div>
+    <div data-dc-tpl="39" style="border-top: 1px solid rgb(75, 67, 89); margin-top: 48px; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: rgb(133, 124, 146);">
+      <span data-dc-tpl="40">© 2026 Beginner Sewing Studio. All rights reserved.</span>
+      <span data-dc-tpl="41">Instant download · Personal &amp; commercial use options</span>
+    </div>
+  </div></footer></div>
+  </div></div></div></div>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1120,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  state = { done: false, name: '' };
+  nameRef = React.createRef();
+
+  componentDidMount() { this.icons(); }
+  componentDidUpdate() { this.icons(); }
+  icons(n = 0) {
+    if (window.lucide && window.lucide.createIcons) { requestAnimationFrame(() => window.lucide.createIcons()); return; }
+    if (n < 25) setTimeout(() => this.icons(n + 1), 100);
+  }
+
+  renderVals() {
+    return {
+      done: this.state.done,
+      notDone: !this.state.done,
+      name: this.state.name,
+      nameRef: this.nameRef,
+      submit: () => {
+        const v = (this.nameRef.current && this.nameRef.current.value || '').trim();
+        this.setState({ done: true, name: v || 'friend' });
+      },
+      socials: [
+        { name: 'Instagram', handle: '@beginnersewingstudio', badge: 'IG' },
+        { name: 'Pinterest', handle: 'Beginner Sewing Studio', badge: 'P' },
+        { name: 'YouTube', handle: 'Beginner Sewing Studio', badge: '▶' },
+      ],
+    };
+  }
+}
+</script>
+
+
+<script type="application/json" id="__om_srcmap">{"gen":"04d529bb","entries":[{"id":"04d529bb:0","tag":"html","openStart":16,"attrEnd":21,"openEnd":22,"closeStart":10061,"closeEnd":10068,"textRuns":[[22,23],[166,167],[10060,10061]],"parentId":null,"childIds":["04d529bb:1","04d529bb:4"]},{"id":"04d529bb:1","tag":"head","openStart":23,"attrEnd":28,"openEnd":29,"closeStart":159,"closeEnd":166,"textRuns":[[29,30],[52,53],[121,122],[158,159]],"parentId":"04d529bb:0","childIds":["04d529bb:2","04d529bb:3"]},{"id":"04d529bb:2","tag":"meta","openStart":30,"attrEnd":51,"openEnd":52,"closeEnd":52,"textRuns":[],"parentId":"04d529bb:1","childIds":[]},{"id":"04d529bb:3","tag":"meta","openStart":53,"attrEnd":120,"openEnd":121,"closeEnd":121,"textRuns":[],"parentId":"04d529bb:1","childIds":[]},{"id":"04d529bb:4","tag":"body","openStart":167,"attrEnd":172,"openEnd":173,"closeStart":10053,"closeEnd":10060,"textRuns":[[173,174],[8934,8935],[10052,10053]],"parentId":"04d529bb:0","childIds":["04d529bb:5"]},{"id":"04d529bb:5","tag":"x-dc","openStart":174,"attrEnd":179,"openEnd":180,"closeStart":8927,"closeEnd":8934,"textRuns":[[180,181],[1609,1610],[2062,2064],[8926,8927]],"parentId":"04d529bb:4","childIds":["04d529bb:6","04d529bb:11","04d529bb:17"]},{"id":"04d529bb:6","tag":"helmet","openStart":181,"attrEnd":188,"openEnd":189,"closeStart":1600,"closeEnd":1609,"textRuns":[[189,192],[251,254],[322,325],[497,500],[546,549],[627,630],[1599,1600]],"parentId":"04d529bb:5","childIds":["04d529bb:7","04d529bb:8","04d529bb:9","04d529bb:10"]},{"id":"04d529bb:7","tag":"link","openStart":192,"attrEnd":250,"openEnd":251,"closeEnd":251,"textRuns":[],"parentId":"04d529bb:6","childIds":[]},{"id":"04d529bb:8","tag":"link","openStart":254,"attrEnd":321,"openEnd":322,"closeEnd":322,"textRuns":[],"parentId":"04d529bb:6","childIds":[]},{"id":"04d529bb:9","tag":"link","openStart":325,"attrEnd":496,"openEnd":497,"closeEnd":497,"textRuns":[],"parentId":"04d529bb:6","childIds":[]},{"id":"04d529bb:10","tag":"link","openStart":500,"attrEnd":545,"openEnd":546,"closeEnd":546,"textRuns":[],"parentId":"04d529bb:6","childIds":[]},{"id":"04d529bb:11","tag":"template","openStart":1610,"attrEnd":1644,"openEnd":1645,"closeStart":2051,"closeEnd":2062,"textRuns":[],"parentId":"04d529bb:5","childIds":["04d529bb:12"]},{"id":"04d529bb:12","tag":"svg","openStart":1645,"attrEnd":1706,"openEnd":1707,"closeStart":2045,"closeEnd":2051,"textRuns":[],"parentId":"04d529bb:11","childIds":["04d529bb:13"]},{"id":"04d529bb:13","tag":"rect","openStart":1707,"attrEnd":1760,"openEnd":1762,"textRuns":[],"parentId":"04d529bb:12","childIds":["04d529bb:14"]},{"id":"04d529bb:14","tag":"circle","openStart":1762,"attrEnd":1838,"openEnd":1840,"textRuns":[],"parentId":"04d529bb:13","childIds":["04d529bb:15"]},{"id":"04d529bb:15","tag":"line","openStart":1840,"attrEnd":1934,"openEnd":1936,"textRuns":[],"parentId":"04d529bb:14","childIds":["04d529bb:16"]},{"id":"04d529bb:16","tag":"text","openStart":1936,"attrEnd":2034,"openEnd":2035,"closeStart":2038,"closeEnd":2045,"textRuns":[[2035,2038]],"parentId":"04d529bb:15","childIds":[]},{"id":"04d529bb:17","tag":"div","openStart":2064,"attrEnd":2131,"openEnd":2132,"closeStart":8920,"closeEnd":8926,"styleAttr":[2076,2130],"textRuns":[[2132,2136],[2413,2417],[2431,2434],[3022,3026],[8806,8810],[8918,8920]],"parentId":"04d529bb:5","childIds":["04d529bb:18","04d529bb:19","04d529bb:24","04d529bb:76"]},{"id":"04d529bb:18","tag":"dc-import","openStart":2136,"attrEnd":2400,"openEnd":2401,"closeStart":2401,"closeEnd":2413,"textRuns":[],"parentId":"04d529bb:17","childIds":[]},{"id":"04d529bb:19","tag":"section","openStart":2434,"attrEnd":2470,"openEnd":2471,"closeStart":3012,"closeEnd":3022,"styleAttr":[2450,2469],"textRuns":[[2471,2476],[3009,3012]],"parentId":"04d529bb:17","childIds":["04d529bb:20"]},{"id":"04d529bb:20","tag":"div","openStart":2476,"attrEnd":2559,"openEnd":2560,"closeStart":3003,"closeEnd":3009,"styleAttr":[2488,2558],"textRuns":[[2560,2567],[2691,2698],[2824,2831],[2998,3003]],"parentId":"04d529bb:19","childIds":["04d529bb:21","04d529bb:22","04d529bb:23"]},{"id":"04d529bb:21","tag":"span","openStart":2567,"attrEnd":2676,"openEnd":2677,"closeStart":2684,"closeEnd":2691,"styleAttr":[2580,2675],"textRuns":[[2677,2684]],"parentId":"04d529bb:20","childIds":[]},{"id":"04d529bb:22","tag":"h1","openStart":2698,"attrEnd":2809,"openEnd":2810,"closeStart":2819,"closeEnd":2824,"styleAttr":[2720,2808],"textRuns":[[2810,2819]],"parentId":"04d529bb:20","childIds":[]},{"id":"04d529bb:23","tag":"p","openStart":2831,"attrEnd":2909,"openEnd":2910,"closeStart":2994,"closeEnd":2998,"styleAttr":[2841,2908],"textRuns":[[2910,2994]],"parentId":"04d529bb:20","childIds":[]},{"id":"04d529bb:24","tag":"div","openStart":3026,"attrEnd":3168,"openEnd":3169,"closeStart":8800,"closeEnd":8806,"styleAttr":[3038,3167],"textRuns":[[3169,3175],[3188,3193],[6253,6259],[6272,6277],[8797,8800]],"parentId":"04d529bb:17","childIds":["04d529bb:25","04d529bb:52"]},{"id":"04d529bb:25","tag":"div","openStart":3193,"attrEnd":3197,"openEnd":3198,"closeStart":6247,"closeEnd":6253,"textRuns":[[3198,3205],[3921,3928],[6242,6247]],"parentId":"04d529bb:24","childIds":["04d529bb:26","04d529bb:32"]},{"id":"04d529bb:26","tag":"sc-if","openStart":3205,"attrEnd":3265,"openEnd":3266,"closeStart":3913,"closeEnd":3921,"textRuns":[[3266,3275],[3906,3913]],"parentId":"04d529bb:25","childIds":["04d529bb:27"]},{"id":"04d529bb:27","tag":"div","openStart":3275,"attrEnd":3386,"openEnd":3387,"closeStart":3900,"closeEnd":3906,"styleAttr":[3287,3385],"textRuns":[[3387,3398],[3628,3639],[3754,3765],[3891,3900]],"parentId":"04d529bb:26","childIds":["04d529bb:28","04d529bb:30","04d529bb:31"]},{"id":"04d529bb:28","tag":"div","openStart":3398,"attrEnd":3547,"openEnd":3548,"closeStart":3622,"closeEnd":3628,"styleAttr":[3410,3546],"textRuns":[],"parentId":"04d529bb:27","childIds":["04d529bb:29"]},{"id":"04d529bb:29","tag":"i","openStart":3548,"attrEnd":3617,"openEnd":3618,"closeStart":3618,"closeEnd":3622,"styleAttr":[3578,3616],"textRuns":[],"parentId":"04d529bb:28","childIds":[]},{"id":"04d529bb:30","tag":"h2","openStart":3639,"attrEnd":3726,"openEnd":3727,"closeStart":3749,"closeEnd":3754,"styleAttr":[3661,3725],"textRuns":[[3727,3749]],"parentId":"04d529bb:27","childIds":[]},{"id":"04d529bb:31","tag":"p","openStart":3765,"attrEnd":3823,"openEnd":3824,"closeStart":3887,"closeEnd":3891,"styleAttr":[3775,3822],"textRuns":[[3824,3887]],"parentId":"04d529bb:27","childIds":[]},{"id":"04d529bb:32","tag":"sc-if","openStart":3928,"attrEnd":3990,"openEnd":3991,"closeStart":6234,"closeEnd":6242,"textRuns":[[3991,4000],[6227,6234]],"parentId":"04d529bb:25","childIds":["04d529bb:33"]},{"id":"04d529bb:33","tag":"div","openStart":4000,"attrEnd":4004,"openEnd":4005,"closeStart":6221,"closeEnd":6227,"textRuns":[[4005,4016],[4860,4871],[5507,5518],[5945,5956],[6212,6221]],"parentId":"04d529bb:32","childIds":["04d529bb:34","04d529bb:41","04d529bb:49","04d529bb:51"]},{"id":"04d529bb:34","tag":"div","openStart":4016,"attrEnd":4083,"openEnd":4084,"closeStart":4854,"closeEnd":4860,"styleAttr":[4028,4082],"textRuns":[[4084,4097],[4470,4483],[4843,4854]],"parentId":"04d529bb:33","childIds":["04d529bb:35","04d529bb:38"]},{"id":"04d529bb:35","tag":"div","openStart":4097,"attrEnd":4101,"openEnd":4102,"closeStart":4464,"closeEnd":4470,"textRuns":[[4102,4117],[4226,4241],[4451,4464]],"parentId":"04d529bb:34","childIds":["04d529bb:36","04d529bb:37"]},{"id":"04d529bb:36","tag":"label","openStart":4117,"attrEnd":4213,"openEnd":4214,"closeStart":4218,"closeEnd":4226,"styleAttr":[4131,4212],"textRuns":[[4214,4218]],"parentId":"04d529bb:35","childIds":[]},{"id":"04d529bb:37","tag":"input","openStart":4241,"attrEnd":4450,"openEnd":4451,"closeEnd":4451,"styleAttr":[4311,4449],"textRuns":[],"parentId":"04d529bb:35","childIds":[]},{"id":"04d529bb:38","tag":"div","openStart":4483,"attrEnd":4487,"openEnd":4488,"closeStart":4837,"closeEnd":4843,"textRuns":[[4488,4503],[4613,4628],[4824,4837]],"parentId":"04d529bb:34","childIds":["04d529bb:39","04d529bb:40"]},{"id":"04d529bb:39","tag":"label","openStart":4503,"attrEnd":4599,"openEnd":4600,"closeStart":4605,"closeEnd":4613,"styleAttr":[4517,4598],"textRuns":[[4600,4605]],"parentId":"04d529bb:38","childIds":[]},{"id":"04d529bb:40","tag":"input","openStart":4628,"attrEnd":4823,"openEnd":4824,"closeEnd":4824,"styleAttr":[4684,4822],"textRuns":[],"parentId":"04d529bb:38","childIds":[]},{"id":"04d529bb:41","tag":"div","openStart":4871,"attrEnd":4900,"openEnd":4901,"closeStart":5501,"closeEnd":5507,"styleAttr":[4883,4899],"textRuns":[[4901,4914],[5024,5037],[5490,5501]],"parentId":"04d529bb:33","childIds":["04d529bb:42","04d529bb:43"]},{"id":"04d529bb:42","tag":"label","openStart":4914,"attrEnd":5010,"openEnd":5011,"closeStart":5016,"closeEnd":5024,"styleAttr":[4928,5009],"textRuns":[[5011,5016]],"parentId":"04d529bb:41","childIds":[]},{"id":"04d529bb:43","tag":"select","openStart":5037,"attrEnd":5207,"openEnd":5208,"closeStart":5481,"closeEnd":5490,"styleAttr":[5052,5206],"textRuns":[[5208,5223],[5256,5271],[5307,5322],[5364,5379],[5422,5437],[5468,5481]],"parentId":"04d529bb:41","childIds":["04d529bb:44","04d529bb:45","04d529bb:46","04d529bb:47","04d529bb:48"]},{"id":"04d529bb:44","tag":"option","openStart":5223,"attrEnd":5230,"openEnd":5231,"textRuns":[[5231,5247]],"parentId":"04d529bb:43","childIds":[]},{"id":"04d529bb:45","tag":"option","openStart":5271,"attrEnd":5278,"openEnd":5279,"textRuns":[[5279,5298]],"parentId":"04d529bb:43","childIds":[]},{"id":"04d529bb:46","tag":"option","openStart":5322,"attrEnd":5329,"openEnd":5330,"textRuns":[[5330,5355]],"parentId":"04d529bb:43","childIds":[]},{"id":"04d529bb:47","tag":"option","openStart":5379,"attrEnd":5386,"openEnd":5387,"textRuns":[[5387,5413]],"parentId":"04d529bb:43","childIds":[]},{"id":"04d529bb:48","tag":"option","openStart":5437,"attrEnd":5444,"openEnd":5445,"textRuns":[[5445,5459]],"parentId":"04d529bb:43","childIds":[]},{"id":"04d529bb:49","tag":"div","openStart":5518,"attrEnd":5547,"openEnd":5548,"closeStart":5939,"closeEnd":5945,"styleAttr":[5530,5546],"textRuns":[[5548,5561],[5673,5686],[5928,5939]],"parentId":"04d529bb:33","childIds":["04d529bb:50"]},{"id":"04d529bb:50","tag":"label","openStart":5561,"attrEnd":5657,"openEnd":5658,"closeStart":5665,"closeEnd":5673,"styleAttr":[5575,5656],"textRuns":[[5658,5665]],"parentId":"04d529bb:49","childIds":[]},{"id":"04d529bb:51","tag":"button","openStart":5956,"attrEnd":6190,"openEnd":6191,"closeStart":6203,"closeEnd":6212,"styleAttr":[5994,6155],"textRuns":[[6191,6203]],"parentId":"04d529bb:33","childIds":[]},{"id":"04d529bb:52","tag":"div","openStart":6277,"attrEnd":6281,"openEnd":6282,"closeStart":8791,"closeEnd":8797,"textRuns":[[6282,6289],[7569,7577],[8786,8791]],"parentId":"04d529bb:24","childIds":["04d529bb:53","04d529bb:66"]},{"id":"04d529bb:53","tag":"div","openStart":6289,"attrEnd":6378,"openEnd":6379,"closeStart":7563,"closeEnd":7569,"styleAttr":[6301,6377],"textRuns":[[6379,6388],[6983,6992],[7556,7563]],"parentId":"04d529bb:52","childIds":["04d529bb:54","04d529bb:60"]},{"id":"04d529bb:54","tag":"div","openStart":6388,"attrEnd":6444,"openEnd":6445,"closeStart":6977,"closeEnd":6983,"styleAttr":[6400,6443],"textRuns":[[6445,6456],[6671,6682],[6968,6977]],"parentId":"04d529bb:53","childIds":["04d529bb:55","04d529bb:57"]},{"id":"04d529bb:55","tag":"div","openStart":6456,"attrEnd":6591,"openEnd":6592,"closeStart":6665,"closeEnd":6671,"styleAttr":[6468,6590],"textRuns":[],"parentId":"04d529bb:54","childIds":["04d529bb:56"]},{"id":"04d529bb:56","tag":"i","openStart":6592,"attrEnd":6660,"openEnd":6661,"closeStart":6661,"closeEnd":6665,"styleAttr":[6621,6659],"textRuns":[],"parentId":"04d529bb:55","childIds":[]},{"id":"04d529bb:57","tag":"div","openStart":6682,"attrEnd":6711,"openEnd":6712,"closeStart":6962,"closeEnd":6968,"styleAttr":[6694,6710],"textRuns":[[6712,6725],[6800,6813],[6951,6962]],"parentId":"04d529bb:54","childIds":["04d529bb:58","04d529bb:59"]},{"id":"04d529bb:58","tag":"div","openStart":6725,"attrEnd":6785,"openEnd":6786,"closeStart":6794,"closeEnd":6800,"styleAttr":[6737,6784],"textRuns":[[6786,6794]],"parentId":"04d529bb:57","childIds":[]},{"id":"04d529bb:59","tag":"a","openStart":6813,"attrEnd":6916,"openEnd":6917,"closeStart":6947,"closeEnd":6951,"styleAttr":[6868,6915],"textRuns":[[6917,6947]],"parentId":"04d529bb:57","childIds":[]},{"id":"04d529bb:60","tag":"div","openStart":6992,"attrEnd":7065,"openEnd":7066,"closeStart":7550,"closeEnd":7556,"styleAttr":[7004,7064],"textRuns":[[7066,7077],[7293,7304],[7541,7550]],"parentId":"04d529bb:53","childIds":["04d529bb:61","04d529bb:63"]},{"id":"04d529bb:61","tag":"div","openStart":7077,"attrEnd":7212,"openEnd":7213,"closeStart":7287,"closeEnd":7293,"styleAttr":[7089,7211],"textRuns":[],"parentId":"04d529bb:60","childIds":["04d529bb:62"]},{"id":"04d529bb:62","tag":"i","openStart":7213,"attrEnd":7282,"openEnd":7283,"closeStart":7283,"closeEnd":7287,"styleAttr":[7243,7281],"textRuns":[],"parentId":"04d529bb:61","childIds":[]},{"id":"04d529bb:63","tag":"div","openStart":7304,"attrEnd":7333,"openEnd":7334,"closeStart":7535,"closeEnd":7541,"styleAttr":[7316,7332],"textRuns":[[7334,7347],[7427,7440],[7524,7535]],"parentId":"04d529bb:60","childIds":["04d529bb:64","04d529bb:65"]},{"id":"04d529bb:64","tag":"div","openStart":7347,"attrEnd":7407,"openEnd":7408,"closeStart":7421,"closeEnd":7427,"styleAttr":[7359,7406],"textRuns":[[7408,7421]],"parentId":"04d529bb:63","childIds":[]},{"id":"04d529bb:65","tag":"div","openStart":7440,"attrEnd":7500,"openEnd":7501,"closeStart":7518,"closeEnd":7524,"styleAttr":[7452,7499],"textRuns":[[7501,7518]],"parentId":"04d529bb:63","childIds":[]},{"id":"04d529bb:66","tag":"div","openStart":7577,"attrEnd":7606,"openEnd":7607,"closeStart":8780,"closeEnd":8786,"styleAttr":[7589,7605],"textRuns":[[7607,7616],[7743,7752],[8773,8780]],"parentId":"04d529bb:52","childIds":["04d529bb:67","04d529bb:68"]},{"id":"04d529bb:67","tag":"div","openStart":7616,"attrEnd":7724,"openEnd":7725,"closeStart":7737,"closeEnd":7743,"styleAttr":[7628,7723],"textRuns":[[7725,7737]],"parentId":"04d529bb:66","childIds":[]},{"id":"04d529bb:68","tag":"div","openStart":7752,"attrEnd":7828,"openEnd":7829,"closeStart":8767,"closeEnd":8773,"styleAttr":[7764,7827],"textRuns":[[7829,7840],[8758,8767]],"parentId":"04d529bb:66","childIds":["04d529bb:69"]},{"id":"04d529bb:69","tag":"sc-for","openStart":7840,"attrEnd":7902,"openEnd":7903,"closeStart":8749,"closeEnd":8758,"textRuns":[[7903,7916],[8738,8749]],"parentId":"04d529bb:68","childIds":["04d529bb:70"]},{"id":"04d529bb:70","tag":"a","openStart":7916,"attrEnd":8156,"openEnd":8157,"closeStart":8734,"closeEnd":8738,"styleAttr":[7935,8092],"textRuns":[[8157,8172],[8370,8385],[8623,8638],[8721,8734]],"parentId":"04d529bb:69","childIds":["04d529bb:71","04d529bb:72","04d529bb:75"]},{"id":"04d529bb:71","tag":"div","openStart":8172,"attrEnd":8350,"openEnd":8351,"closeStart":8364,"closeEnd":8370,"styleAttr":[8184,8349],"textRuns":[[8351,8364]],"parentId":"04d529bb:70","childIds":[]},{"id":"04d529bb:72","tag":"div","openStart":8385,"attrEnd":8422,"openEnd":8423,"closeStart":8617,"closeEnd":8623,"styleAttr":[8397,8421],"textRuns":[[8423,8440],[8519,8536],[8602,8617]],"parentId":"04d529bb:70","childIds":["04d529bb:73","04d529bb:74"]},{"id":"04d529bb:73","tag":"div","openStart":8440,"attrEnd":8500,"openEnd":8501,"closeStart":8513,"closeEnd":8519,"styleAttr":[8452,8499],"textRuns":[[8501,8513]],"parentId":"04d529bb:72","childIds":[]},{"id":"04d529bb:74","tag":"div","openStart":8536,"attrEnd":8581,"openEnd":8582,"closeStart":8596,"closeEnd":8602,"styleAttr":[8548,8580],"textRuns":[[8582,8596]],"parentId":"04d529bb:72","childIds":[]},{"id":"04d529bb:75","tag":"i","openStart":8638,"attrEnd":8716,"openEnd":8717,"closeStart":8717,"closeEnd":8721,"styleAttr":[8677,8715],"textRuns":[],"parentId":"04d529bb:70","childIds":[]},{"id":"04d529bb:76","tag":"div","openStart":8810,"attrEnd":8839,"openEnd":8840,"closeStart":8912,"closeEnd":8918,"styleAttr":[8822,8838],"textRuns":[[8840,8845],[8909,8912]],"parentId":"04d529bb:17","childIds":["04d529bb:77"]},{"id":"04d529bb:77","tag":"dc-import","openStart":8845,"attrEnd":8896,"openEnd":8897,"closeStart":8897,"closeEnd":8909,"textRuns":[],"parentId":"04d529bb:76","childIds":[]}]}</script></body></html>

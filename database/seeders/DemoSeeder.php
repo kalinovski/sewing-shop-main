@@ -77,6 +77,12 @@ class DemoSeeder extends Seeder
                 ],
             );
 
+            // Keep a picture already chosen for the article; only new posts get the placeholder.
+            $current = $post->media()->where('role', 'main')->first();
+            if ($current && $current->path !== self::PLACEHOLDER) {
+                continue;
+            }
+
             $post->media()->delete();
             $post->media()->create([
                 'type' => 'image',

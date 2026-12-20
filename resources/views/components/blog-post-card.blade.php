@@ -17,5 +17,5 @@
     @if($showExcerpt && $post->excerpt)
         <p class="bss-blog-card__excerpt">{{ $post->excerpt }}</p>
     @endif
-    <div class="bss-blog-card__read">{{ $post->readTimeLabel() }}</div>
+    <div class="bss-blog-card__read">{{ __($post->readTimeLabel()) }}</div>
 </a>

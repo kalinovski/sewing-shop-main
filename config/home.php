@@ -2,10 +2,10 @@
 
 return [
     'lessons' => [
-        ['title' => 'How to sew a zipper', 'time' => '8 min video', 'icon' => 'git-commit-horizontal', 'url' => '#'],
-        ['title' => 'How to quilt fabric', 'time' => '12 min video', 'icon' => 'grid-2x2', 'url' => '#'],
+        ['title' => 'How to sew a zipper', 'time' => '8 min video', 'icon' => 'git-commit', 'url' => '#'],
+        ['title' => 'How to quilt fabric', 'time' => '12 min video', 'icon' => 'grid-four', 'url' => '#'],
         ['title' => 'Sewing basics', 'time' => 'Guide', 'icon' => 'ruler', 'url' => '#'],
-        ['title' => 'Best fabrics for beginners', 'time' => 'Guide', 'icon' => 'layers', 'url' => '#'],
+        ['title' => 'Best fabrics for beginners', 'time' => 'Guide', 'icon' => 'stack', 'url' => '#'],
     ],
 
     'category_filters' => [

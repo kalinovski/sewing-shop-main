@@ -1,124 +1,92 @@
 @extends('layouts.app')
 
-@section('title', 'Shop Patterns — ' . config('shop.name'))
-@section('meta_description', 'Easy PDF sewing patterns for beginners — bags, pouches, organizers and bundles.')
+@php
+    use App\Services\Catalog\CatalogFilters;
+
+    $collection = $collection ?? null;
+    $chosen = $catalogFilters->chosen();
+    $title = $category?->name
+        ?? ($collection ? __(':name collection', ['name' => $collection->name]) : null)
+        ?? ($filters['q'] !== '' ? __('Search: :q', ['q' => $filters['q']]) : (count($chosen) === 1 && $chosen[0]['param'] !== 'price' && $chosen[0]['param'] !== 'avoid' ? __(':label patterns', ['label' => __($chosen[0]['label'])]) : __('All patterns')));
+    // Sort and words stay when filters change; filters stay when the sort changes.
+    $keep = fn (?CatalogFilters $f = null, array $override = []) => array_filter(array_merge(
+        ($f ?? $catalogFilters)->params(),
+        ['sort' => $filters['sort'] !== 'featured' ? $filters['sort'] : null, 'q' => $filters['q']],
+        $override,
+    ), fn ($v) => $v !== null && $v !== '');
+    $urlFor = fn (CatalogFilters $f) => $baseUrl . (($query = str_replace('%2C', ',', http_build_query($keep($f)))) !== '' ? '?' . $query : '');
+    $priceKeep = $keep($catalogFilters->without('price'));
+@endphp
+
+@section('title', ($category?->meta_title ?: $title) . ($products->currentPage() > 1 ? ' — ' . __('Page :n', ['n' => $products->currentPage()]) : '') . ' — ' . config('shop.name'))
+@section('meta_description', $category?->meta_description ?: ($category?->description ?: __('PDF sewing patterns with video tutorials.')))
+
+@if(! $catalogFilters->isEmpty())
+    @push('styles')
+        <meta name="robots" content="noindex, follow">
+    @endpush
+@endif
 
 @section('content')
-    <section class="bss-shop-hero">
-        <div class="bss-container" style="padding-top:56px;padding-bottom:56px;">
-            <x-breadcrumbs :items="[
-                ['label' => 'Home', 'url' => route('home')],
-                ['label' => 'Shop'],
-            ]" />
+    <div class="st-wrap">
 
-            <h1 class="fr bss-shop-hero__title">Shop Patterns</h1>
-            <p class="bss-shop-hero__lead">Beginner-friendly PDF patterns with video tutorials — instant download, sew tonight.</p>
-        </div>
-    </section>
+        <header class="st-pagehead st-pagehead--tight">
+            <h1>{{ $title }}@if($products->currentPage() > 1)<span class="st-pagehead__page"> · {{ __('Page :n of :total', ['n' => $products->currentPage(), 'total' => $products->lastPage()]) }}</span>@endif</h1>
+            @if($category?->description)
+                <p>{{ $category->description }}</p>
+            @endif
+        </header>
 
-    <div class="bss-container bss-shop-layout">
-        <aside class="bss-shop-sidebar">
-            <form method="get" action="{{ route('shop.index') }}" class="bss-shop-filters">
-                @if($filters['category'])
-                    <input type="hidden" name="category" value="{{ $filters['category'] }}">
-                @endif
-                @if($filters['level'])
-                    <input type="hidden" name="level" value="{{ $filters['level'] }}">
-                @endif
-                @if($filters['sort'] && $filters['sort'] !== 'featured')
-                    <input type="hidden" name="sort" value="{{ $filters['sort'] }}">
-                @endif
+        <div class="st-catalog">
+            @include('shop._facets', ['formAction' => $baseUrl, 'formKeep' => $priceKeep])
 
-                <div class="bss-shop-search">
-                    <i data-lucide="search" aria-hidden="true"></i>
-                    <input type="search" name="q" value="{{ $filters['q'] }}" placeholder="Search patterns">
-                </div>
-            </form>
-
-            <div class="bss-filter-block">
-                <div class="bss-filter-block__title">Category</div>
-                <div class="bss-filter-list">
-                    <a href="{{ route('shop.index', array_filter(['level' => $filters['level'], 'sort' => $filters['sort'], 'q' => $filters['q']])) }}"
-                       @class(['bss-filter-list__item', 'is-active' => $filters['category'] === ''])>
-                        <span>All</span>
-                        <span class="bss-filter-list__count">{{ $totalCount }}</span>
-                    </a>
-                    @foreach($categories as $category)
-                        <a href="{{ route('shop.index', array_filter(['category' => $category->code, 'level' => $filters['level'], 'sort' => $filters['sort'], 'q' => $filters['q']])) }}"
-                           @class(['bss-filter-list__item', 'is-active' => $filters['category'] === $category->code])>
-                            <span>{{ $category->name }}</span>
-                            <span class="bss-filter-list__count">{{ $category->products_count }}</span>
-                        </a>
+            <div class="st-catalog__main">
+                <form method="get" action="{{ $baseUrl }}" class="st-toolbar st-catalog__toolbar">
+                    @foreach($keep(null, ['sort' => null]) as $name => $value)
+                        <input type="hidden" name="{{ $name }}" value="{{ $value }}">
                     @endforeach
-                </div>
-            </div>
 
-            <div class="bss-filter-block">
-                <div class="bss-filter-block__title">Skill level</div>
-                <div class="bss-pill-row">
-                    <a href="{{ route('shop.index', array_filter(['category' => $filters['category'], 'sort' => $filters['sort'], 'q' => $filters['q']])) }}"
-                       @class(['bss-pill', 'is-active' => $filters['level'] === ''])>All</a>
-                    @foreach($skillLevels as $level)
-                        <a href="{{ route('shop.index', array_filter(['category' => $filters['category'], 'level' => $level, 'sort' => $filters['sort'], 'q' => $filters['q']])) }}"
-                           @class(['bss-pill', 'is-active' => $filters['level'] === $level])>{{ ucfirst($level) }}</a>
-                    @endforeach
-                </div>
-            </div>
+                    <span class="st-toolbar__count">{{ $products->total() === 1 ? __(':count pattern', ['count' => $products->total()]) : __(':count patterns', ['count' => $products->total()]) }}@if(! $catalogFilters->isEmpty()) <span class="st-toolbar__of">{{ __('of :total', ['total' => $totalCount]) }}</span>@endif</span>
 
-            <div class="bss-bundle-promo">
-                <div class="bss-bundle-promo__head">
-                    <i data-lucide="gift" aria-hidden="true"></i>
-                    <span class="fr">Bundles save more</span>
-                </div>
-                <p>Grab a bundle and get several patterns at a lower price per make.</p>
-            </div>
-        </aside>
-
-        <div class="bss-shop-main">
-            <div class="bss-shop-toolbar">
-                <span data-bss-shop-count>{{ $products->total() }} patterns</span>
-                <form method="get" action="{{ route('shop.index') }}">
-                    @if($filters['category'])
-                        <input type="hidden" name="category" value="{{ $filters['category'] }}">
-                    @endif
-                    @if($filters['level'])
-                        <input type="hidden" name="level" value="{{ $filters['level'] }}">
-                    @endif
-                    @if($filters['q'])
-                        <input type="hidden" name="q" value="{{ $filters['q'] }}">
-                    @endif
-                    <label class="bss-sort">
-                        Sort
+                    <label class="st-select">
+                        <span>{{ __('Sort by') }}</span>
                         <select name="sort" onchange="this.form.submit()">
-                            <option value="featured" @selected($filters['sort'] === 'featured')>Featured</option>
-                            <option value="low" @selected($filters['sort'] === 'low')>Price: low to high</option>
-                            <option value="high" @selected($filters['sort'] === 'high')>Price: high to low</option>
-                            <option value="az" @selected($filters['sort'] === 'az')>Name: A–Z</option>
+                            <option value="featured" @selected($filters['sort'] === 'featured')>{{ __('Recommended') }}</option>
+                            <option value="popular" @selected($filters['sort'] === 'popular')>{{ __('Bestsellers') }}</option>
+                            <option value="new" @selected($filters['sort'] === 'new')>{{ __('Newest') }}</option>
+                            <option value="low" @selected($filters['sort'] === 'low')>{{ __('Price: low to high') }}</option>
+                            <option value="high" @selected($filters['sort'] === 'high')>{{ __('Price: high to low') }}</option>
+                            <option value="az" @selected($filters['sort'] === 'az')>{{ __('Name: A–Z') }}</option>
                         </select>
                     </label>
+                    <noscript><button type="submit" class="st-btn st-btn--outline">{{ __('Apply') }}</button></noscript>
                 </form>
+
+                @include('shop._chosen', ['clearUrl' => $urlFor(new CatalogFilters())])
+
+        @if($products->isEmpty())
+            <div class="st-empty">
+                <p>{{ __('No patterns match all of your choices. Remove one of them above, or') }}</p>
+                <a href="{{ $baseUrl }}" class="st-btn st-btn--outline">{{ __('Show all patterns') }}</a>
+            </div>
+        @else
+            <div class="st-grid st-grid--4" data-bss-shop-grid>
+                @include('shop._product-grid-items', ['products' => $products])
             </div>
 
-            @if($products->isEmpty())
-                <p class="bss-empty">No patterns match your filters.</p>
-            @else
-                <div class="bss-product-grid" data-bss-shop-grid>
-                    @include('shop._product-grid-items', ['products' => $products])
+            @if($products->currentPage() > 1)
+                {{-- An opened page N (from a link or a search engine) shows just its own patterns, with page links. --}}
+                @include('shop._pagination', ['paginator' => $products])
+            @elseif($products->hasMorePages())
+                <div class="st-loadmore" data-bss-shop-load-more
+                     data-url="{{ route('shop.more', $keep(null, $category ? ['category' => $category->code] : ['category' => $filters['category'] ?: null, 'collection' => $collection?->code])) }}"
+                     data-page="{{ $products->currentPage() + 1 }}">
+                    {{-- A real link to the next page: search engines follow it; with JS the next page loads in place, on scroll too. --}}
+                    <a href="{{ $products->nextPageUrl() }}" rel="next" class="st-btn st-btn--outline st-btn--wide" data-bss-shop-load-more-btn>{{ __('Show more patterns') }}</a>
                 </div>
-
-                @if($products->hasMorePages())
-                    <div
-                        class="bss-blog-load-more"
-                        data-bss-shop-load-more
-                        data-url="{{ route('shop.more') }}"
-                        data-page="{{ $products->currentPage() + 1 }}"
-                    >
-                        <button type="button" class="bss-blog-load-more__btn" data-bss-shop-load-more-btn>
-                            Load more items
-                        </button>
-                    </div>
-                @endif
             @endif
+        @endif
+            </div>
         </div>
     </div>
 @endsection

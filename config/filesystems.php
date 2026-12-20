@@ -47,6 +47,17 @@ return [
             'report' => false,
         ],
 
+        // Pattern sources (CorelDRAW) and sale PDFs. Private: no URL, no route serves it;
+        // the manager streams files from it after checking the admin login.
+        'product_assets' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/product-assets'),
+            'visibility' => 'private',
+            'serve' => false,
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

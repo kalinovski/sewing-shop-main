@@ -2,15 +2,27 @@
 
 return [
 
-    'sql_path' => base_path('docs/data/catalog.sql'),
-    'images_path' => base_path('docs/data/images'),
     'storage_prefix' => 'products',
 
-    // Legacy IDs with the same Etsy listing — skip on import.
+    // Legacy IDs with the same Etsy listing — skip on import (BSS catalog).
     'skip_legacy_ids' => [7, 14],
 
     // Mark as free patterns (empty until configured).
     'free_legacy_ids' => [],
+
+    'sources' => [
+        'bss' => [
+            'sql_path' => base_path('docs/data/catalog.sql'),
+            'images_path' => base_path('docs/data/images'),
+            'featured_legacy_ids' => [1, 5, 6, 13],
+        ],
+        'mint' => [
+            'sql_path' => base_path('docs/data/catalog-mint.sql'),
+            // Files already live under storage/app/public/products/{id}
+            'images_path' => storage_path('app/public/products'),
+            'featured_legacy_ids' => [17, 20, 23, 38, 40],
+        ],
+    ],
 
     // Optional per-product category overrides (legacy_id => [category codes]).
     'category_overrides' => [
@@ -28,6 +40,57 @@ return [
         13 => ['bundles', 'organizers'],
         15 => ['bundles', 'pouches'],
         16 => ['bundles', 'home-accessories'],
+        17 => ['pouches', 'bags'],
+        18 => ['bags', 'pouches'],
+        19 => ['organizers'],
+        20 => ['bags'],
+        21 => ['bags', 'pouches'],
+        22 => ['organizers'],
+        23 => ['bags'],
+        24 => ['organizers'],
+        25 => ['organizers', 'pouches'],
+        26 => ['bundles', 'home-accessories'],
+        27 => ['organizers'],
+        28 => ['organizers', 'pouches'],
+        29 => ['bundles', 'organizers'],
+        30 => ['organizers', 'pouches'],
+        31 => ['home-accessories'],
+        32 => ['pouches'],
+        33 => ['pouches'],
+        34 => ['home-accessories'],
+        35 => ['organizers'],
+        36 => ['pouches', 'organizers'],
+        37 => ['pouches', 'bags'],
+        38 => ['bundles', 'bags'],
+        39 => ['organizers'],
+        40 => ['bags'],
+        41 => ['pouches'],
+        42 => ['pouches'],
+        43 => ['organizers', 'home-accessories'],
+        44 => ['pouches'],
+        45 => ['pouches'],
+        46 => ['pouches'],
+        47 => ['pouches'],
+        48 => ['pouches', 'home-accessories'],
+        49 => ['pouches'],
+        50 => ['home-accessories'],
+        51 => ['bundles', 'pouches'],
+        52 => ['pouches', 'organizers'],
+        53 => ['bundles', 'pouches'],
+        54 => ['home-accessories'],
+        55 => ['pouches'],
+        56 => ['bags'],
+        57 => ['bundles', 'organizers'],
+        58 => ['bags'],
+        59 => ['pouches', 'home-accessories'],
+        60 => ['organizers', 'bundles'],
+        61 => ['pouches'],
+        62 => ['bundles', 'bags'],
+        63 => ['organizers'],
+        64 => ['bags', 'pouches'],
+        65 => ['pouches', 'home-accessories'],
+        66 => ['bundles', 'pouches'],
+        67 => ['pouches'],
     ],
 
 ];

@@ -10,9 +10,9 @@
 @endphp
 
 <div class="bss-review-card">
-    <div class="bss-review-card__stars" aria-label="{{ $rating }} out of 5 stars">
+    <div class="bss-review-card__stars" aria-label="{{ __(':rating out of 5 stars', ['rating' => $rating]) }}">
         @for($i = 0; $i < $rating; $i++)
-            <i data-lucide="star" aria-hidden="true"></i>
+            <i class="ph ph-star" data-icon aria-hidden="true"></i>
         @endfor
     </div>
     <p class="bss-review-card__text">{{ $text }}</p>
@@ -22,7 +22,7 @@
             <div style="font-size:14px;font-weight:700;color:#423A54;display:flex;align-items:center;gap:6px;">
                 {{ $name }}
                 @if($verified)
-                    <i data-lucide="badge-check" style="width:14px;height:14px;color:#6C7850;" aria-hidden="true"></i>
+                    <i class="ph ph-seal-check" data-icon style="width:14px;height:14px;color:#6C7850;" aria-hidden="true"></i>
                 @endif
             </div>
             @if($meta)

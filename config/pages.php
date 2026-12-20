@@ -4,8 +4,8 @@ return [
 
     'free_patterns' => [
         'steps' => [
-            ['icon' => 'mail', 'title' => '1. Enter your email', 'text' => 'Pop your email in the box above — that\'s the only step that\'s asked of you.'],
-            ['icon' => 'inbox', 'title' => '2. Check your inbox', 'text' => 'We\'ll send your first free pattern and the link to the full library right away.'],
+            ['icon' => 'envelope-simple', 'title' => '1. Enter your email', 'text' => 'Pop your email in the box above — that\'s the only step that\'s asked of you.'],
+            ['icon' => 'tray', 'title' => '2. Check your inbox', 'text' => 'We\'ll send your first free pattern and the link to the full library right away.'],
             ['icon' => 'scissors', 'title' => '3. Download & sew', 'text' => 'Print at home, follow the video, and make something you love the same day.'],
         ],
         'library' => [
@@ -30,8 +30,8 @@ return [
 
     'about' => [
         'values' => [
-            ['icon' => 'clipboard-check', 'title' => 'Tested patterns', 'text' => 'Every pattern is sewn and re-sewn before it reaches you, so the pieces always fit together.'],
-            ['icon' => 'video', 'title' => 'Video for everything', 'text' => 'The steps beginners find hardest are shown in real time — like a patient teacher beside you.'],
+            ['icon' => 'clipboard-text', 'title' => 'Tested patterns', 'text' => 'Every pattern is sewn and re-sewn before it reaches you, so the pieces always fit together.'],
+            ['icon' => 'video-camera', 'title' => 'Video for everything', 'text' => 'The steps beginners find hardest are shown in real time — like a patient teacher beside you.'],
             ['icon' => 'heart', 'title' => 'Beginner-first', 'text' => 'No assumed knowledge, no jargon. Just clear, gentle instructions from the very first stitch.'],
         ],
         'quote' => 'If you can sew a straight line, you can make something beautiful. Everything else, we\'ll show you.',
@@ -49,9 +49,9 @@ return [
             'Something else',
         ],
         'social' => [
-            ['label' => 'Instagram', 'icon' => 'instagram', 'key' => 'instagram'],
-            ['label' => 'Pinterest', 'icon' => 'pin', 'key' => 'pinterest'],
-            ['label' => 'YouTube', 'icon' => 'youtube', 'key' => 'youtube'],
+            ['label' => 'Instagram', 'icon' => 'instagram-logo', 'key' => 'instagram'],
+            ['label' => 'Pinterest', 'icon' => 'pinterest-logo', 'key' => 'pinterest'],
+            ['label' => 'YouTube', 'icon' => 'youtube-logo', 'key' => 'youtube'],
         ],
     ],
 

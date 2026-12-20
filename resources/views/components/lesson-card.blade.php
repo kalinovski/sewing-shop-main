@@ -2,13 +2,13 @@
 
 <a href="{{ $lesson['url'] ?? '#' }}" class="bss-lesson-card">
     <div class="bss-lesson-card__icon">
-        <i data-lucide="{{ $lesson['icon'] }}" aria-hidden="true"></i>
+        <i class="ph ph-{{ $lesson['icon'] }}" data-icon aria-hidden="true"></i>
     </div>
     <div class="bss-lesson-card__body">
-        <div class="fr bss-lesson-card__title">{{ $lesson['title'] }}</div>
+        <div class="fr bss-lesson-card__title">{{ __($lesson['title']) }}</div>
         <div class="bss-lesson-card__time">
-            <i data-lucide="clock" aria-hidden="true"></i>
-            {{ $lesson['time'] }}
+            <i class="ph ph-clock" data-icon aria-hidden="true"></i>
+            {{ __($lesson['time']) }}
         </div>
     </div>
 </a>

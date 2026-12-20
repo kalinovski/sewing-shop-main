@@ -7,15 +7,17 @@ use Illuminate\Console\Command;
 
 class ImportCatalog extends Command
 {
-    protected $signature = 'catalog:import';
+    protected $signature = 'catalog:import {shop=bss : Shop code (bss|mint)}';
 
-    protected $description = 'Import products from docs/data/catalog.sql and copy images into storage';
+    protected $description = 'Import products from docs/data catalog SQL and attach images';
 
     public function handle(CatalogImporter $importer): int
     {
-        $result = $importer->import();
+        $shop = (string) $this->argument('shop');
 
-        $this->info("Imported {$result['imported']} products, skipped {$result['skipped']}.");
+        $result = $importer->import($shop);
+
+        $this->info("Shop [{$result['shop']}]: imported {$result['imported']} products, skipped {$result['skipped']}.");
 
         return self::SUCCESS;
     }

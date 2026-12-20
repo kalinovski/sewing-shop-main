@@ -9,10 +9,10 @@
         <div class="fr bss-rating-panel__value">{{ number_format((float) $averageRating, 1) }}</div>
         <div class="bss-rating-panel__stars" aria-hidden="true">
             @for($i = 0; $i < 5; $i++)
-                <i data-lucide="star"></i>
+                <i class="ph ph-star" data-icon></i>
             @endfor
         </div>
-        <div class="bss-rating-panel__count">{{ number_format($totalReviews) }} verified reviews</div>
+        <div class="bss-rating-panel__count">{{ __(':count verified reviews', ['count' => number_format($totalReviews)]) }}</div>
     </div>
     <div class="bss-rating-panel__bars">
         @foreach([5, 4, 3, 2, 1] as $star)

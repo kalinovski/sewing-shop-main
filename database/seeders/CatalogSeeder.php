@@ -9,8 +9,11 @@ class CatalogSeeder extends Seeder
 {
     public function run(): void
     {
-        $result = app(CatalogImporter::class)->import();
-
-        $this->command?->info("Catalog import complete: {$result['imported']} products imported, {$result['skipped']} skipped.");
+        foreach (['bss', 'mint'] as $shop) {
+            $result = app(CatalogImporter::class)->import($shop);
+            $this->command?->info(
+                "Catalog [{$result['shop']}]: {$result['imported']} imported, {$result['skipped']} skipped."
+            );
+        }
     }
 }

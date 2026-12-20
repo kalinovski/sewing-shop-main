@@ -52,6 +52,8 @@ class BlogController extends Controller
 
         if (!empty($extra['related_product'])) {
             $relatedProduct = Product::query()
+                ->shop()
+                ->forShop()
                 ->where('code', $extra['related_product'])
                 ->first();
         }

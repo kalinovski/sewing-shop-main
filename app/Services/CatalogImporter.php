@@ -3,10 +3,8 @@
 namespace App\Services;
 
 use App\Models\Category;
-use App\Models\ExternalLink;
-use App\Models\Media;
 use App\Models\Product;
-use App\Models\ProductFile;
+use App\Models\Shop;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -15,41 +13,65 @@ class CatalogImporter
 {
     public function __construct(
         private readonly CatalogSqlParser $parser,
+        private readonly MediaVariantGenerator $variants,
     ) {}
 
-    /** @return array{imported: int, skipped: int} */
-    public function import(): array
+    /** @return array{imported: int, skipped: int, shop: string} */
+    public function import(string $shopCode = 'bss'): array
     {
-        $sqlPath = config('catalog.sql_path');
-        $imagesPath = config('catalog.images_path');
+        $sources = config('catalog.sources', []);
+        $source = $sources[$shopCode] ?? null;
+
+        if (! is_array($source)) {
+            throw new \InvalidArgumentException("Unknown catalog source [{$shopCode}].");
+        }
+
+        $sqlPath = $source['sql_path'] ?? null;
+        $imagesPath = $source['images_path'] ?? null;
+        $featuredIds = $source['featured_legacy_ids'] ?? [];
         $skipIds = config('catalog.skip_legacy_ids', []);
         $freeIds = config('catalog.free_legacy_ids', []);
 
-        if (! is_file($sqlPath)) {
+        if (! is_string($sqlPath) || ! is_file($sqlPath)) {
             throw new \RuntimeException("Catalog SQL not found: {$sqlPath}");
         }
 
+        if (! is_string($imagesPath) || $imagesPath === '') {
+            throw new \RuntimeException("Catalog images path missing for [{$shopCode}].");
+        }
+
+        $shopId = Shop::query()->where('code', $shopCode)->value('id');
+
+        if (! $shopId) {
+            throw new \RuntimeException("Shop [{$shopCode}] not found. Run ShopSeeder first.");
+        }
+
         $rows = $this->parser->parse(file_get_contents($sqlPath));
+        $legacyIds = array_column($rows, 'id');
         $categories = Category::query()->pluck('id', 'code');
         $imported = 0;
         $skipped = 0;
 
-        Product::query()->whereNotNull('legacy_id')->each(function (Product $product): void {
-            $product->media()->delete();
-            $product->files()->delete();
-            $product->externalLinks()->delete();
-            $product->categories()->detach();
-        });
+        Product::query()
+            ->whereIn('legacy_id', $legacyIds)
+            ->each(function (Product $product): void {
+                $product->media()->delete();
+                $product->files()->delete();
+                $product->externalLinks()->delete();
+                $product->categories()->detach();
+            });
 
         foreach ($rows as $row) {
-            if (in_array($row['id'], $skipIds, true)) {
+            if ($shopCode === 'bss' && in_array($row['id'], $skipIds, true)) {
                 $skipped++;
                 continue;
             }
 
             $code = $this->productCode($row['id'], $row['title']);
             $skillLevel = $this->detectSkillLevel($row['description'], $row['title']);
-            $isBundle = str_contains(strtolower($row['title']), 'bundle');
+            $isBundle = str_contains(strtolower($row['title']), 'bundle')
+                || str_contains(strtolower($row['title']), 'set of')
+                || preg_match('/\b\d+\s+(sewing\s+)?patterns?\b/i', $row['title']) === 1;
             $categoryCodes = $this->resolveCategories($row['id'], $row['title'], $isBundle);
 
             $primaryCategoryId = null;
@@ -62,6 +84,7 @@ class CatalogImporter
             $product = Product::query()->updateOrCreate(
                 ['legacy_id' => $row['id']],
                 [
+                    'shop_id' => $shopId,
                     'code' => $code,
                     'category_id' => $primaryCategoryId,
                     'name' => $this->cleanTitle($row['title']),
@@ -72,7 +95,7 @@ class CatalogImporter
                     'is_free' => in_array($row['id'], $freeIds, true),
                     'is_bundle' => $isBundle,
                     'is_published' => true,
-                    'is_featured' => in_array($row['id'], [1, 5, 6, 13], true),
+                    'is_featured' => in_array($row['id'], $featuredIds, true),
                     'sort_order' => $row['id'],
                     'published_at' => $this->parseTimestamp($row['created_at']),
                 ],
@@ -98,12 +121,18 @@ class CatalogImporter
             $imported++;
         }
 
-        Product::query()
-            ->whereNull('legacy_id')
-            ->whereIn('code', $this->demoProductCodes())
-            ->delete();
+        if ($shopCode === 'bss') {
+            Product::query()
+                ->whereNull('legacy_id')
+                ->whereIn('code', $this->demoProductCodes())
+                ->delete();
+        }
 
-        return ['imported' => $imported, 'skipped' => $skipped];
+        return [
+            'imported' => $imported,
+            'skipped' => $skipped,
+            'shop' => $shopCode,
+        ];
     }
 
     private function productCode(int $legacyId, string $title): string
@@ -160,7 +189,7 @@ class CatalogImporter
         }
 
         if (preg_match('/skill\s*level:\s*(hard|advanced)/i', $haystack)) {
-            return 'hard';
+            return 'advanced';
         }
 
         if (str_contains($haystack, 'intermediate')) {
@@ -168,7 +197,7 @@ class CatalogImporter
         }
 
         if (str_contains($haystack, 'advanced') || str_contains($haystack, ' hard ')) {
-            return 'hard';
+            return 'advanced';
         }
 
         return 'beginner';
@@ -189,11 +218,19 @@ class CatalogImporter
             $codes[] = 'bundles';
         }
 
-        if (str_contains($titleLower, 'organizer') || str_contains($titleLower, 'brush roll')) {
+        if (str_contains($titleLower, 'organizer') || str_contains($titleLower, 'brush roll') || str_contains($titleLower, 'storage')) {
             $codes[] = 'organizers';
         }
 
-        if (str_contains($titleLower, 'book sleeve') || str_contains($titleLower, 'reading')) {
+        if (
+            str_contains($titleLower, 'book sleeve')
+            || str_contains($titleLower, 'reading')
+            || str_contains($titleLower, 'gift box')
+            || str_contains($titleLower, 'gift bag')
+            || str_contains($titleLower, 'christmas')
+            || str_contains($titleLower, 'easter')
+            || str_contains($titleLower, 'halloween')
+        ) {
             $codes[] = 'home-accessories';
         }
 
@@ -206,12 +243,22 @@ class CatalogImporter
             || str_contains($titleLower, 'cosmetic')
             || str_contains($titleLower, 'glasses')
             || str_contains($titleLower, 'wristlet')
+            || str_contains($titleLower, 'pencil case')
+            || str_contains($titleLower, 'wallet')
             || str_contains($titleLower, 'charm')
         ) {
             $codes[] = 'pouches';
         }
 
-        if (str_contains($titleLower, 'phone bag') || str_contains($titleLower, 'tote') || str_contains($titleLower, ' crossbody')) {
+        if (
+            str_contains($titleLower, 'phone bag')
+            || str_contains($titleLower, 'tote')
+            || str_contains($titleLower, 'crossbody')
+            || str_contains($titleLower, 'handbag')
+            || str_contains($titleLower, 'clutch')
+            || str_contains($titleLower, 'bottle')
+            || str_contains($titleLower, 'thermos')
+        ) {
             $codes[] = 'bags';
         }
 
@@ -221,6 +268,7 @@ class CatalogImporter
     private function importAssets(Product $product, int $legacyId, string $imagesPath): void
     {
         $sourceDir = $imagesPath.DIRECTORY_SEPARATOR.$legacyId;
+        $storageDir = config('catalog.storage_prefix').'/'.$legacyId;
 
         $product->media()->delete();
         $product->files()->delete();
@@ -229,36 +277,55 @@ class CatalogImporter
             return;
         }
 
-        $storageDir = config('catalog.storage_prefix').'/'.$legacyId;
         Storage::disk('public')->makeDirectory($storageDir);
 
         $files = collect(File::files($sourceDir))
             ->sortBy(fn (\SplFileInfo $file) => $file->getFilename())
             ->values();
 
+        $publicRoot = realpath(Storage::disk('public')->path('')) ?: '';
+        $sourceReal = realpath($sourceDir) ?: '';
+        $alreadyInPublic = $publicRoot !== ''
+            && $sourceReal !== ''
+            && str_starts_with($sourceReal, $publicRoot);
+
+        $imageFiles = $files
+            ->filter(fn (\SplFileInfo $file) => in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp', 'gif'], true))
+            ->sortByDesc(fn (\SplFileInfo $file) => $file->getSize())
+            ->values();
+
+        $otherFiles = $files->reject(
+            fn (\SplFileInfo $file) => in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)
+        )->values();
+
         $imageSort = 0;
         $fileSort = 0;
-        $mainAssigned = false;
 
-        foreach ($files as $file) {
+        foreach ($imageFiles as $index => $file) {
+            $targetPath = $storageDir.'/'.$file->getFilename();
+
+            if (! $alreadyInPublic) {
+                Storage::disk('public')->put($targetPath, file_get_contents($file->getPathname()));
+            }
+
+            $media = $product->media()->create([
+                'type' => 'image',
+                'role' => $index === 0 ? 'main' : 'gallery',
+                'disk' => 'public',
+                'path' => $targetPath,
+                'alt' => $product->name,
+                'sort_order' => $imageSort++,
+            ]);
+
+            $this->variants->generate($media);
+        }
+
+        foreach ($otherFiles as $file) {
             $extension = strtolower($file->getExtension());
             $targetPath = $storageDir.'/'.$file->getFilename();
-            Storage::disk('public')->put($targetPath, file_get_contents($file->getPathname()));
 
-            if (in_array($extension, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
-                $role = ! $mainAssigned ? 'main' : 'gallery';
-                $mainAssigned = true;
-
-                $product->media()->create([
-                    'type' => 'image',
-                    'role' => $role,
-                    'disk' => 'public',
-                    'path' => $targetPath,
-                    'alt' => $product->name,
-                    'sort_order' => $imageSort++,
-                ]);
-
-                continue;
+            if (! $alreadyInPublic) {
+                Storage::disk('public')->put($targetPath, file_get_contents($file->getPathname()));
             }
 
             if ($extension === 'mp4') {

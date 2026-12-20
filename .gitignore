@@ -28,3 +28,6 @@ Thumbs.db
 
 # Local debug scripts
 /_x.php
+
+# Source images of the first catalog import (kept locally, not in git)
+/docs/data/images/

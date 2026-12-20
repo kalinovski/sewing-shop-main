@@ -1,7 +1,7 @@
 <template>
     <div class="mx-auto max-w-3xl space-y-6">
         <div>
-            <RouterLink to="/shops" class="text-sm font-medium text-brand-600 hover:text-brand-700">← К магазинам</RouterLink>
+            <RouterLink to="/settings/shops" class="text-sm font-medium text-brand-600 hover:text-brand-700">← Настройки · Магазины</RouterLink>
             <h1 class="mt-2 text-2xl font-semibold text-brand-900">
                 {{ isEdit ? 'Редактирование магазина' : 'Новый магазин' }}
             </h1>
@@ -152,7 +152,7 @@
                     {{ saving ? 'Сохранение…' : 'Сохранить' }}
                 </button>
                 <RouterLink
-                    to="/shops"
+                    to="/settings/shops"
                     class="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
                 >
                     Отмена
@@ -236,7 +236,7 @@ async function save() {
     try {
         if (isEdit.value) {
             await api.put(`/shops/${route.params.id}`, payload);
-            router.push('/shops');
+            router.push('/settings/shops');
         } else {
             const { data } = await api.post('/shops', payload);
             const created = data.data || data;

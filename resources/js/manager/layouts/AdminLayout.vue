@@ -24,8 +24,12 @@
                             @click="toggleGroup(item)"
                         >
                             <UiIcon :name="item.icon" />
-                            <span>{{ item.label }}</span>
-                            <UiIcon name="chevron" size="ml-auto h-4 w-4 text-gray-400 transition-transform" :class="isGroupOpen(item) ? 'rotate-90' : ''" />
+                            <span class="flex-1 text-left">{{ item.label }}</span>
+                            <span
+                                v-if="!isGroupOpen(item) && groupBadge(item)"
+                                class="ml-auto rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white"
+                            >{{ groupBadge(item) }}</span>
+                            <UiIcon name="chevron" size="h-4 w-4 text-gray-400 transition-transform" :class="isGroupOpen(item) ? 'rotate-90' : ''" />
                         </button>
                         <div v-show="isGroupOpen(item) || collapsed" class="space-y-1" :class="collapsed ? '' : 'ml-4 border-l border-gray-100 pl-2'">
                             <RouterLink
@@ -38,6 +42,12 @@
                             >
                                 <UiIcon :name="child.icon" />
                                 <span :class="{ 'lg:hidden': collapsed }">{{ child.label }}</span>
+                                <span
+                                    v-if="child.badge && badges[child.badge]"
+                                    class="ml-auto rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white"
+                                    :class="{ 'lg:hidden': collapsed }"
+                                    :title="`Открытых: ${badges[child.badge]}`"
+                                >{{ badges[child.badge] }}</span>
                             </RouterLink>
                         </div>
                     </template>
@@ -137,12 +147,16 @@ const logoUrl = '/favicon.svg';
 const nav = [
     { to: '/', label: 'Обзор', icon: 'dashboard', exact: true },
     { to: '/catalog', label: 'Каталог', icon: 'bag' },
-    { to: '/stats', label: 'Статистика', icon: 'chart', exact: true },
-    { to: '/analytics', label: 'Бизнес-аналитика', icon: 'trend', exact: true },
-    { to: '/buyers', label: 'Покупатели', icon: 'users', exact: true },
-    { to: '/sanitise', label: 'Порядок', icon: 'checklist', exact: true },
-    { to: '/health', label: 'Проверка данных', icon: 'pulse', exact: true },
-    { to: '/shops', label: 'Магазины', icon: 'store' },
+    {
+        label: 'Данные',
+        icon: 'chart',
+        children: [
+            { to: '/stats', label: 'Статистика', icon: 'chart', exact: true },
+            { to: '/analytics', label: 'Бизнес-аналитика', icon: 'trend', exact: true },
+            { to: '/sanitise', label: 'Порядок', icon: 'checklist', exact: true },
+            { to: '/health', label: 'Проверка данных', icon: 'pulse', exact: true },
+        ],
+    },
     {
         label: 'Содержание',
         icon: 'layers',
@@ -150,14 +164,20 @@ const nav = [
             { to: '/blog', label: 'Блог', icon: 'pen' },
             { to: '/pages', label: 'Страницы', icon: 'page' },
             { to: '/faq', label: 'FAQ', icon: 'help', exact: true },
+            { to: '/seo', label: 'SEO', icon: 'search', exact: true },
         ],
     },
-    { to: '/gift-cards', label: 'Сертификаты', icon: 'gift', exact: true },
-    { to: '/claims', label: 'Обращения', icon: 'inbox', exact: true, badge: 'claims' },
-    { to: '/subscribers', label: 'Подписчики', icon: 'mail', exact: true },
-    { to: '/seo', label: 'SEO', icon: 'search', exact: true },
-    { to: '/legal', label: 'Юридические данные', icon: 'scale', exact: true },
-    { to: '/settings', label: 'Настройки', icon: 'settings' },
+    {
+        label: 'Клиенты',
+        icon: 'users',
+        children: [
+            { to: '/buyers', label: 'Покупатели', icon: 'user', exact: true },
+            { to: '/claims', label: 'Обращения', icon: 'inbox', exact: true, badge: 'claims' },
+            { to: '/subscribers', label: 'Подписчики', icon: 'mail', exact: true },
+            { to: '/gift-cards', label: 'Сертификаты', icon: 'gift', exact: true },
+        ],
+    },
+    { to: '/settings', label: 'Настройки', icon: 'settings', also: ['/shops'] },
     { to: '/profile', label: 'Профиль', icon: 'user', exact: true },
 ];
 
@@ -186,6 +206,9 @@ const groupState = reactive(JSON.parse(localStorage.getItem('manager.navGroups')
 function isGroupActive(item) {
     return item.children.some((child) => isNavActive(child));
 }
+function groupBadge(item) {
+    return item.children.reduce((sum, child) => sum + (child.badge ? badges[child.badge] || 0 : 0), 0);
+}
 function isGroupOpen(item) {
     return isGroupActive(item) || groupState[item.label] === true;
 }
@@ -201,7 +224,8 @@ function isNavActive(item) {
         return path === item.to;
     }
 
-    return path === item.to || path.startsWith(`${item.to}/`);
+    // «also»: other paths shown under this item (shop forms live under Настройки → Магазины).
+    return [item.to, ...(item.also || [])].some((to) => path === to || path.startsWith(`${to}/`));
 }
 
 async function onLogout() {

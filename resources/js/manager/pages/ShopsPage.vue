@@ -1,7 +1,7 @@
 <template>
     <div class="space-y-6">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" :class="{ 'sm:justify-end': embedded }">
+            <div v-if="!embedded">
                 <h1 class="text-2xl font-semibold text-brand-900">Магазины</h1>
                 <p class="mt-1 text-sm text-gray-500">Студии на главной — название, описание, слоган, CTA и фото.</p>
             </div>
@@ -97,6 +97,9 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import api from '../api';
+
+// embedded: shown as a section of Настройки, which gives the title.
+defineProps({ embedded: { type: Boolean, default: false } });
 
 const shops = ref([]);
 const loading = ref(false);

@@ -1,6 +1,6 @@
 <template>
-    <div class="mx-auto max-w-6xl space-y-6">
-        <div>
+    <div class="space-y-6" :class="{ 'mx-auto max-w-6xl': !embedded }">
+        <div v-if="!embedded">
             <h1 class="text-2xl font-semibold text-brand-900">Юридические данные</h1>
             <p class="mt-1 text-sm font-light text-gray-500">
                 Реквизиты продавца для «Условий продажи» (/terms), «Политики конфиденциальности» (/privacy) и согласий при оформлении заказа — на английском, русском и казахском.
@@ -126,6 +126,9 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import api from '../api';
+
+// embedded: shown as a section of Настройки, which gives the title.
+defineProps({ embedded: { type: Boolean, default: false } });
 
 const loading = ref(true);
 const loadError = ref('');

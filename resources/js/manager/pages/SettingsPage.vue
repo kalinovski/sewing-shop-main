@@ -198,6 +198,10 @@
                 <section v-else-if="section === 'collections'" class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                     <CollectionsDictionary />
                 </section>
+
+                <ShopsPage v-else-if="section === 'shops'" embedded />
+
+                <LegalPage v-else-if="section === 'legal'" embedded />
             </div>
         </div>
     </div>
@@ -210,6 +214,8 @@ import CollectionsDictionary from '../components/CollectionsDictionary.vue';
 import CategoriesEditor from '../components/CategoriesEditor.vue';
 import ContactsSettings from '../components/ContactsSettings.vue';
 import FooterMenuSettings from '../components/FooterMenuSettings.vue';
+import LegalPage from './LegalPage.vue';
+import ShopsPage from './ShopsPage.vue';
 import { useRoute } from 'vue-router';
 import UiIcon from '../components/UiIcon.vue';
 
@@ -222,6 +228,13 @@ const menu = [
             { id: 'promo', label: 'Промо-фото', icon: 'image', hint: 'Инструкция для генерации промо-фото товаров.' },
             { id: 'contacts', label: 'Контакты', icon: 'contact', hint: 'Email, телефон, адрес, соцсети и темы контактной формы.' },
             { id: 'footer', label: 'Меню в подвале', icon: 'layers', hint: 'Колонки и ссылки в подвале сайта.' },
+        ],
+    },
+    {
+        title: 'Компания',
+        items: [
+            { id: 'shops', label: 'Магазины', icon: 'store', hint: 'Студии на главной: название, описание, слоган, CTA и фото.' },
+            { id: 'legal', label: 'Юридические данные', icon: 'scale', hint: 'Реквизиты продавца для условий продажи, политики конфиденциальности и согласий при оформлении заказа.' },
         ],
     },
     {

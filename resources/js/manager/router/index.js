@@ -114,8 +114,7 @@ const router = createRouter({
                 {
                     path: 'shops',
                     name: 'shops',
-                    component: () => import('../pages/ShopsPage.vue'),
-                    meta: { title: 'Магазины' },
+                    redirect: { name: 'settings', params: { section: 'shops' } },
                 },
                 {
                     path: 'shops/create',
@@ -156,8 +155,7 @@ const router = createRouter({
                 {
                     path: 'legal',
                     name: 'legal',
-                    component: () => import('../pages/LegalPage.vue'),
-                    meta: { title: 'Юридические данные' },
+                    redirect: { name: 'settings', params: { section: 'legal' } },
                 },
                 {
                     path: 'settings/:section?',

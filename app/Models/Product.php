@@ -190,6 +190,30 @@ class Product extends Model
             ->orderByPivot('sort_order');
     }
 
+    /** Products this bundle consists of (only for is_bundle). */
+    public function bundleItems(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class, 'product_bundle_items', 'bundle_id', 'product_id')
+            ->withPivot('sort_order')
+            ->withTimestamps()
+            ->orderByPivot('sort_order');
+    }
+
+    /**
+     * Products without working files of this kind ("pdf", "source").
+     * A bundle has them when it has its own file or when every one of its products does.
+     */
+    public function scopeMissingAssets(Builder $query, string $kind): Builder
+    {
+        $ofKind = fn ($q) => $q->where('kind', $kind);
+
+        return $query->whereDoesntHave('assets', $ofKind)
+            ->where(fn (Builder $q) => $q
+                ->where($q->qualifyColumn('is_bundle'), false)
+                ->orWhereDoesntHave('bundleItems')
+                ->orWhereHas('bundleItems', fn ($item) => $item->whereDoesntHave('assets', $ofKind)));
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);

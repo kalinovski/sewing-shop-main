@@ -10,8 +10,8 @@
                 <div class="border-b border-gray-100 px-5 py-4">
                     <div class="flex items-start justify-between gap-4">
                         <div>
-                            <h2 class="text-lg font-semibold text-brand-900">Выбор связанных товаров</h2>
-                            <p class="mt-1 text-sm text-gray-500">Отметьте товары, которые нужно связать с текущим.</p>
+                            <h2 class="text-lg font-semibold text-brand-900">{{ title }}</h2>
+                            <p class="mt-1 text-sm text-gray-500">{{ hint }}</p>
                         </div>
                         <button
                             type="button"
@@ -96,7 +96,7 @@
                             class="rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-600"
                             @click="confirm"
                         >
-                            Добавить выбранные
+                            {{ confirmLabel }}
                         </button>
                     </div>
                 </div>
@@ -122,6 +122,11 @@ const props = defineProps({
         type: [Number, String, null],
         default: null,
     },
+    title: { type: String, default: 'Выбор связанных товаров' },
+    hint: { type: String, default: 'Отметьте товары, которые нужно связать с текущим.' },
+    confirmLabel: { type: String, default: 'Добавить выбранные' },
+    // Extra filters of the product list, e.g. { is_bundle: 0 }.
+    filters: { type: Object, default: () => ({}) },
 });
 
 const emit = defineEmits(['update:open', 'confirm']);
@@ -153,6 +158,7 @@ async function search() {
         const { data } = await api.get('/products', {
             params: {
                 per_page: 50,
+                ...props.filters,
                 q: query.value || undefined,
                 exclude: props.excludeId || undefined,
             },

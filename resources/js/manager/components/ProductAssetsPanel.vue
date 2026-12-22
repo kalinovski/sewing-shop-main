@@ -1,5 +1,55 @@
 <template>
     <div class="space-y-4">
+        <!-- What the bundle consists of; its products' files are shown in the blocks below. -->
+        <section v-if="bundle" class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="text-sm font-medium text-brand-900">
+                    Товары бандла
+                    <span class="font-light text-gray-400">{{ bundleItems.length || '' }}</span>
+                </h2>
+                <button
+                    type="button"
+                    class="rounded-xl border border-gray-200 px-3 py-1.5 text-sm font-normal text-brand-800 hover:border-brand-500 hover:bg-brand-50 disabled:opacity-50"
+                    :disabled="loading || savingBundle"
+                    @click="pickerOpen = true"
+                >{{ savingBundle ? 'Сохраняю…' : 'Привязать товар' }}</button>
+            </div>
+
+            <ul v-if="bundleItems.length" class="mt-3 divide-y divide-gray-100">
+                <li v-for="item in bundleItems" :key="item.id" class="flex items-center gap-3 py-2.5">
+                    <div class="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                        <img v-if="item.thumb" :src="item.thumb" alt="" class="h-full w-full object-cover" loading="lazy">
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <a :href="`/manager/catalog/${item.id}/edit`" target="_blank" class="block truncate text-sm font-normal text-gray-800 hover:text-brand-700" :title="item.name">{{ item.short_name }}</a>
+                        <div v-if="missingFiles(item)" class="text-xs font-light text-red-600">{{ missingFiles(item) }}</div>
+                    </div>
+                    <span class="shrink-0 text-sm font-light text-gray-600">{{ item.is_free ? 'Бесплатно' : `$${item.price.toFixed(2)}` }}</span>
+                    <button
+                        type="button"
+                        class="shrink-0 rounded-lg px-2 py-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                        title="Убрать из бандла"
+                        aria-label="Убрать из бандла"
+                        :disabled="savingBundle"
+                        @click="saveBundle(bundleItems.filter((entry) => entry.id !== item.id).map((entry) => entry.id))"
+                    ><UiIcon name="close" size="h-4 w-4" /></button>
+                </li>
+            </ul>
+            <p v-else-if="!loading" class="mt-3 text-sm font-light text-gray-400">Товары не привязаны.</p>
+            <p v-if="bundleError" class="mt-2 text-sm font-light text-red-600">{{ bundleError }}</p>
+
+            <ProductRelatedPicker
+                v-model:open="pickerOpen"
+                :selected-ids="bundleItems.map((item) => item.id)"
+                :exclude-id="productId"
+                :filters="pickerFilters"
+                title="Товары бандла"
+                hint="Отметьте товары, из которых состоит бандл. Показаны только товары того же магазина."
+                confirm-label="Сохранить"
+                @confirm="saveBundle($event.ids)"
+            />
+        </section>
+
         <section
             v-for="block in blocks"
             :key="block.kind"
@@ -15,7 +65,7 @@
                     <button type="button" class="inline-flex items-center gap-1.5 hover:text-brand-700" :aria-expanded="!collapsed[block.kind]" @click="collapsed[block.kind] = !collapsed[block.kind]">
                         <span class="inline-block w-3 text-xs text-gray-400 transition-transform" :class="collapsed[block.kind] ? '' : 'rotate-90'">▶</span>
                         {{ block.title }}
-                        <span class="font-light text-gray-400">{{ assets[block.kind].length || '' }}</span>
+                        <span class="font-light text-gray-400">{{ assets[block.kind].length + includedFor(block.kind).length || '' }}</span>
                     </button>
                 </h2>
                 <button
@@ -35,7 +85,7 @@
             </div>
 
             <template v-if="!collapsed[block.kind]">
-            <ul v-if="assets[block.kind].length || queueFor(block.kind).length" class="mt-3 divide-y divide-gray-100">
+            <ul v-if="assets[block.kind].length || includedFor(block.kind).length || queueFor(block.kind).length" class="mt-3 divide-y divide-gray-100">
                 <li
                     v-for="asset in assets[block.kind]"
                     :key="asset.id"
@@ -74,6 +124,27 @@
                         :disabled="deletingId === asset.id"
                         @click.stop="remove(block, asset)"
                     >✕</button>
+                </li>
+                <!-- Files of the bundle's products: can be opened and downloaded, but deleted only in their own product. -->
+                <li v-for="asset in includedFor(block.kind)" :key="`included-${asset.id}`" class="flex items-center gap-3 py-2.5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-[10px] font-normal uppercase text-gray-500">
+                        {{ extension(asset.name) }}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <div class="truncate text-sm font-normal text-gray-800" :title="asset.name">{{ asset.name }}</div>
+                        <div class="truncate text-xs font-light text-gray-500" :title="`Файл товара «${asset.productName}»`">{{ asset.size_label }} · из «{{ asset.productName }}»</div>
+                    </div>
+                    <button
+                        v-if="block.kind === 'pdf' && asset.view_url"
+                        type="button"
+                        class="shrink-0 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-normal text-brand-800 hover:border-brand-500 hover:bg-brand-50"
+                        @click="previewId = asset.id"
+                    >Просмотр</button>
+                    <a
+                        :href="asset.download_url"
+                        class="shrink-0 rounded-lg bg-brand-700 px-3 py-1.5 text-sm font-normal text-white hover:bg-brand-600"
+                        download
+                    >Скачать</a>
                 </li>
                 <li v-for="item in queueFor(block.kind)" :key="item.key" class="py-2.5">
                     <div class="flex items-center justify-between gap-3 text-sm">
@@ -202,6 +273,8 @@ import { computed, defineAsyncComponent, h, onBeforeUnmount, reactive, ref, watc
 import { onBeforeRouteLeave } from 'vue-router';
 import api from '../api';
 import { copyText } from '../utils/catalog';
+import ProductRelatedPicker from './ProductRelatedPicker.vue';
+import UiIcon from './UiIcon.vue';
 // pdf.js is heavy: loaded only when a product has a PDF to show.
 // If it cannot load, say so instead of showing nothing.
 const PdfPreview = defineAsyncComponent({
@@ -216,6 +289,8 @@ const PdfPreview = defineAsyncComponent({
 });
 const props = defineProps({
     productId: { type: [Number, String], required: true },
+    // The product is a bundle: show its products and their files too.
+    bundle: { type: Boolean, default: false },
 });
 
 /** Each request carries one 2 MB piece, well under PHP's and the web server's body limits. */
@@ -231,6 +306,39 @@ const blocks = [
 const assets = reactive({ source: [], pdf: [], other: [] });
 const errors = reactive({ source: '', pdf: '', other: '' });
 const loading = ref(false);
+// Bundle contents: products with their own pdf / source files.
+const bundleItems = ref([]);
+const shopId = ref(null);
+const pickerFilters = computed(() => ({ is_bundle: 0, per_page: 100, ...(shopId.value ? { shop_ids: [shopId.value] } : { include_unknown: 1 }) }));
+const pickerOpen = ref(false);
+const savingBundle = ref(false);
+const bundleError = ref('');
+
+function includedFor(kind) {
+    if (!props.bundle || kind === 'other') return [];
+
+    return bundleItems.value.flatMap((item) => item[kind].map((asset) => ({ ...asset, productName: item.short_name })));
+}
+
+function missingFiles(item) {
+    const missing = [!item.pdf.length && 'PDF', !item.source.length && 'исходников'].filter(Boolean);
+
+    return missing.length ? `Нет ${missing.join(' и ')}` : '';
+}
+
+async function saveBundle(ids) {
+    const productId = props.productId;
+    savingBundle.value = true;
+    bundleError.value = '';
+    try {
+        await api.put(`/products/${productId}/bundle-items`, { product_ids: ids });
+        if (productId === props.productId) await load();
+    } catch (error) {
+        bundleError.value = messageOf(error, 'Не удалось сохранить товары бандла.');
+    } finally {
+        savingBundle.value = false;
+    }
+}
 // "Other files" are touched rarely: folded until clicked (or until a file is dropped there).
 const collapsed = reactive({ pdf: false, source: false, other: true });
 // Share popup: which PDFs go into a new temporary link, and the last link made.
@@ -277,7 +385,7 @@ function onKey(event) {
     }
 }
 window.addEventListener('keydown', onKey);
-const previewAsset = computed(() => assets.pdf.find((asset) => asset.id === previewId.value) || null);
+const previewAsset = computed(() => [...assets.pdf, ...includedFor('pdf')].find((asset) => asset.id === previewId.value) || null);
 const deletingId = ref(null);
 const dropKind = ref('');
 const queue = ref([]);
@@ -304,7 +412,7 @@ function blockBorder(block) {
     if (dropKind.value === block.kind) return `${width}border-brand-500 bg-brand-50`;
     if (block.kind === 'other' || loading.value) return `${width}border-gray-200`;
 
-    return assets[block.kind].length ? 'border-2 border-emerald-400' : 'border-2 border-red-400';
+    return assets[block.kind].length + includedFor(block.kind).length ? 'border-2 border-emerald-400' : 'border-2 border-red-400';
 }
 
 function formatDateTime(value) {
@@ -337,6 +445,8 @@ async function load() {
         assets.source = data.data.source;
         assets.pdf = data.data.pdf;
         assets.other = data.data.other;
+        bundleItems.value = data.bundle_items || [];
+        shopId.value = data.shop_id;
         if (data.share) {
             share.days = data.share.days;
             share.downloads = data.share.downloads;

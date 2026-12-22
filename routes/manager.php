@@ -13,6 +13,7 @@ use App\Http\Controllers\Manager\FaqController;
 use App\Http\Controllers\Manager\PageController;
 use App\Http\Controllers\Manager\PageMediaController;
 use App\Http\Controllers\Manager\ProductAssetController;
+use App\Http\Controllers\Manager\ProductBundleController;
 use App\Http\Controllers\Manager\ProductController;
 use App\Http\Controllers\Manager\ProductCoverController;
 use App\Http\Controllers\Manager\ProductEtsyController;
@@ -72,6 +73,7 @@ Route::middleware('web')
                 Route::get('/products/{product:id}/translations', [\App\Http\Controllers\Manager\ProductTranslationController::class, 'show'])->whereNumber('product');
                 Route::put('/products/{product:id}/translations/{locale}', [\App\Http\Controllers\Manager\ProductTranslationController::class, 'update'])->whereNumber('product')->where('locale', '[a-z]{2}');
                 Route::post('/products/{product:id}/translations/machine', [\App\Http\Controllers\Manager\ProductTranslationController::class, 'machine'])->whereNumber('product');
+                Route::put('/products/{product}/bundle-items', [ProductBundleController::class, 'update'])->whereNumber('product');
                 Route::get('/products/{product}/assets', [ProductAssetController::class, 'index'])->whereNumber('product');
                 Route::post('/products/{product}/assets/chunk', [ProductAssetController::class, 'chunk'])->whereNumber('product');
                 Route::get('/products/{product}/assets/{asset}/download', [ProductAssetController::class, 'download'])->whereNumber(['product', 'asset']);

@@ -268,7 +268,7 @@
                         v-if="product.assets_counts"
                         class="inline-flex cursor-default items-center gap-1"
                         :class="assetsTotal(product) ? 'text-gray-600' : 'text-gray-300'"
-                        :title="`Файлы: исходники ${product.assets_counts.source}, PDF ${product.assets_counts.pdf}, другие ${product.assets_counts.other}`"
+                        :title="assetsTitle(product)"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m21.4 11.6-8.9 8.9a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2" /></svg>
                         {{ assetsTotal(product) }}
@@ -524,11 +524,12 @@ function editUrl(product, tab = null) {
 // Checkboxes under the search: each one narrows the list.
 const FLAGS = [
     { key: 'bundle', param: 'is_bundle', label: 'Бандл' },
+    { key: 'emptyBundle', param: 'empty_bundle', label: 'Бандл без товаров' },
     { key: 'noSources', param: 'no_sources', label: 'Нет исходников' },
     { key: 'noPdf', param: 'no_pdf', label: 'Нет PDF' },
     { key: 'noFilters', param: 'no_filters', label: 'Нет фильтров' },
 ];
-const flags = reactive({ bundle: false, noSources: false, noPdf: false, noFilters: false });
+const flags = reactive({ bundle: false, emptyBundle: false, noSources: false, noPdf: false, noFilters: false });
 
 function isShopOn(id) {
     return shopIds.value.includes(id);
@@ -873,7 +874,16 @@ async function generateFilters(product) {
 function assetsTotal(product) {
     const counts = product.assets_counts || {};
 
-    return (counts.source || 0) + (counts.pdf || 0) + (counts.other || 0);
+    return (counts.source || 0) + (counts.pdf || 0) + (counts.other || 0) + (counts.bundle?.source || 0) + (counts.bundle?.pdf || 0);
+}
+
+function assetsTitle(product) {
+    const counts = product.assets_counts;
+    const own = `исходники ${counts.source}, PDF ${counts.pdf}, другие ${counts.other}`;
+    if (!counts.bundle) return `Файлы: ${own}`;
+    if (!counts.bundle.items) return `Файлы бандла: ${own}\nТовары бандла не привязаны`;
+
+    return `Файлы бандла: ${own}\nТоваров в бандле: ${counts.bundle.items}, из них с исходниками ${counts.bundle.with_source}, с PDF ${counts.bundle.with_pdf}`;
 }
 
 async function generatePromo(product) {

@@ -605,7 +605,7 @@
         <!-- Sources and sale PDFs: always visible next to the form, so a file is one click away. -->
         <!-- Sales get the full width; the files panel keeps its state while hidden. -->
         <aside v-if="isEdit" v-show="activeTab !== 'sales'" class="min-w-0 lg:sticky lg:top-6 lg:col-start-2 lg:row-start-2">
-            <ProductAssetsPanel :product-id="Number(route.params.id)" />
+            <ProductAssetsPanel :product-id="Number(route.params.id)" :bundle="form.is_bundle" />
         </aside>
         </div>
 

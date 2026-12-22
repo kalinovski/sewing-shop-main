@@ -36,6 +36,11 @@ class ProductController extends Controller
 
         $query = Product::query()
             ->with(['categories', 'media', 'externalLinks', 'tags', 'shop:id,name,code,color'])
+            // Bundles: files of their products count too.
+            ->with(['bundleItems' => fn ($q) => $q->select('products.id')->withCount([
+                'assets as source_assets_count' => fn ($a) => $a->where('kind', 'source'),
+                'assets as pdf_assets_count' => fn ($a) => $a->where('kind', 'pdf'),
+            ])])
             ->withCount([
                 'media', 'tags', 'keywords',
                 // Attached working files (sources, sale PDFs, others), shown read-only in the catalog list.
@@ -82,10 +87,14 @@ class ProductController extends Controller
 
         // Housekeeping filters: products still missing their working files.
         if ($request->boolean('no_sources')) {
-            $query->whereDoesntHave('assets', fn ($q) => $q->where('kind', 'source'));
+            $query->missingAssets('source');
         }
         if ($request->boolean('no_pdf')) {
-            $query->whereDoesntHave('assets', fn ($q) => $q->where('kind', 'pdf'));
+            $query->missingAssets('pdf');
+        }
+        // Bundles with no products attached yet.
+        if ($request->boolean('empty_bundle')) {
+            $query->where('is_bundle', true)->whereDoesntHave('bundleItems');
         }
         // No site filter tags at all: the card shows «Фильтров нет».
         if ($request->boolean('no_filters')) {

@@ -49,6 +49,19 @@ class ProductAssetController extends Controller
                 'pdf' => $assets->where('kind', 'pdf')->values()->map(fn (ProductAsset $asset) => $this->present($product, $asset)),
                 'other' => $assets->where('kind', 'other')->values()->map(fn (ProductAsset $asset) => $this->present($product, $asset)),
             ],
+            // Bundles take products of their own shop only (as saved, not as chosen in the form).
+            'shop_id' => $product->shop_id,
+            // For a bundle: its products with their own PDFs and sources (read-only there, managed in each product).
+            'bundle_items' => $product->bundleItems()->with(['assets', 'media'])->get()->map(fn (Product $item) => [
+                'id' => $item->id,
+                'name' => $item->name,
+                'short_name' => $item->displayName(true),
+                'price' => (float) $item->price,
+                'is_free' => (bool) $item->is_free,
+                'thumb' => ($image = $item->mainImageMedia()) ? ($image->card_url ?? $image->thumb_url) : null,
+                'pdf' => $item->assets->where('kind', 'pdf')->values()->map(fn (ProductAsset $asset) => $this->present($item, $asset)),
+                'source' => $item->assets->where('kind', 'source')->values()->map(fn (ProductAsset $asset) => $this->present($item, $asset)),
+            ])->values(),
             // Terms of the temporary download links, shown in the share popup.
             'share' => [
                 'days' => (int) config('shop.file_links.days'),

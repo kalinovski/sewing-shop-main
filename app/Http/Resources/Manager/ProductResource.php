@@ -82,6 +82,14 @@ class ProductResource extends JsonResource
                 'source' => (int) $this->source_assets_count,
                 'pdf' => (int) $this->pdf_assets_count,
                 'other' => (int) $this->other_assets_count,
+                // Files of the bundle's products, and how many of those products have them.
+                'bundle' => $this->is_bundle && $this->relationLoaded('bundleItems') ? [
+                    'items' => $this->bundleItems->count(),
+                    'source' => (int) $this->bundleItems->sum('source_assets_count'),
+                    'pdf' => (int) $this->bundleItems->sum('pdf_assets_count'),
+                    'with_source' => $this->bundleItems->where('source_assets_count', '>', 0)->count(),
+                    'with_pdf' => $this->bundleItems->where('pdf_assets_count', '>', 0)->count(),
+                ] : null,
             ]),
             'etsy_url' => $this->whenLoaded('externalLinks', fn () => $this->linkOfType('etsy')?->url),
             'youtube_url' => $this->whenLoaded('externalLinks', fn () => $this->linkOfType('youtube')?->url),
